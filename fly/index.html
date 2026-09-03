@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>御剑飞行 · 深圳</title>
+<link href="https://cdn.jsdelivr.net/npm/cesium@1.111.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+<script>
+  // 必须在加载 Cesium.js 之前指定基地址
+  window.CESIUM_BASE_URL = "https://cdn.jsdelivr.net/npm/cesium@1.111.0/Build/Cesium/";
+</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.111.0/Build/Cesium/Cesium.js"></script>
+</head>
+<body>
+<div id="cesiumContainer"></div>
+
+<!-- 抬头显示 -->
+<div id="hud">
+  <div><b>速度</b> <span id="spd">0</span> km/h</div>
+  <div><b>高度</b> <span id="alt">0</span> m</div>
+  <div><b>航向</b> <span id="hdg">0</span>°</div>
+  <div><b>位置</b> <span id="loc">—</span></div>
+</div>
+
+<div id="spots">
+  <div class="t">传送点（按数字键）</div>
+  <div>1 深圳水库 · 2 梧桐山 · 3 福田CBD</div>
+  <div>4 深圳湾 · 5 大梅沙 · 6 前海</div>
+</div>
+
+<div id="crosshair"></div>
+<div id="banner"></div>
+
+<div id="hint">W/S 加减速 · A/D 平移 · 空格/C 升降 · Shift 疾驰 · V 视角 · L 光线 · B 泛光 · M 风声 · F 帧率 · R 回起点 · H 帮助 · Esc 释放鼠标</div>
+
+<!-- 帮助面板 -->
+<div id="help" class="hidden">
+  <h3>操作说明</h3>
+  <table>
+    <tr><td>鼠标</td><td>转向 / 俯仰</td></tr>
+    <tr><td>W / S</td><td>加速 / 减速</td></tr>
+    <tr><td>A / D</td><td>左右平移</td></tr>
+    <tr><td>空格 / C</td><td>上升 / 下降</td></tr>
+    <tr><td>Shift（按住）</td><td>疾驰（极速约 1100 km/h）</td></tr>
+    <tr><td>V</td><td>第一 / 第三人称</td></tr>
+    <tr><td>1 ~ 6</td><td>传送到景点</td></tr>
+    <tr><td>L</td><td>切换 清晨 / 正午 / 傍晚 光照</td></tr>
+    <tr><td>B</td><td>泛光（光晕）开关</td></tr>
+    <tr><td>M</td><td>风声开关</td></tr>
+    <tr><td>F</td><td>显示帧率</td></tr>
+    <tr><td>R</td><td>回到起点</td></tr>
+    <tr><td>H</td><td>本帮助</td></tr>
+    <tr><td>Esc</td><td>释放鼠标（点击画面重新锁定）</td></tr>
+  </table>
+</div>
+
+<!-- 开始 / 暂停 遮罩 -->
+<div id="overlay">
+  <div class="panel">
+    <h1>御剑飞行</h1>
+    <p class="sub">深圳 · 真实卫星影像 × 真实地形</p>
+    <p class="keys">鼠标转向 · W 加速 · 空格上升 · Shift 疾驰</p>
+    <p class="keys">1~6 瞬移：深圳水库 / 梧桐山 / 福田CBD / 深圳湾 / 大梅沙 / 前海</p>
+    <p class="go">—— 点击任意处，仗剑起飞 ——</p>
+    <p class="note">需联网加载地图 · 推荐 Chrome / Edge · 按 H 查看全部操作</p>
+  </div>
+</div>
+<div id="pause" class="hidden">
+  <div class="panel small">
+    <p class="go">已悬停 · 点击继续飞行</p>
+  </div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>扶摇计划 · Project FuYao · Personal eVTOL Lab</title>
+<meta name="description" content="扶摇计划：一个深圳的 eVTOL 个人学习与研发知识站——技术路线、学习资源、政策法规、动手实践、行业观察与飞行体验。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- 吸顶导航 -->
+<header id="nav">
+  <a class="brand" href="#home"><span class="brand-zh">扶摇计划</span><span class="brand-en">Project FuYao</span></a>
+  <nav id="nav-links">
+    <a href="#home" data-sec="home">启程<small>Home</small></a>
+    <a href="#learn" data-sec="learn">学理<small>Learn</small></a>
+    <a href="#build" data-sec="build">造物<small>Build</small></a>
+    <a href="#industry" data-sec="industry">观业<small>Industry</small></a>
+    <a href="#fly" data-sec="fly">飞行<small>Fly</small></a>
+  </nav>
+  <button id="nav-toggle" aria-label="菜单">☰</button>
+</header>
+
+<!-- 启程 Home -->
+<section id="home" class="hero">
+  <div class="hero-inner reveal">
+    <p class="hero-kicker">Personal eVTOL Lab · Shenzhen</p>
+    <h1 class="hero-title">扶摇<span class="hero-title-light">计划</span></h1>
+    <p class="hero-en">PROJECT FUYAO</p>
+    <p class="hero-tag">「抟扶摇而上者九万里」—— 从一间书房开始的个人电动垂直起降飞行器（eVTOL）学习与研发实验。</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#learn">开始探索</a>
+      <a class="btn btn-ghost" href="fly/index.html" target="_blank" rel="noopener">御剑飞行 · 深圳 3D ↗</a>
+    </div>
+  </div>
+  <div class="hero-cards reveal" id="home-cards"></div>
+  <div class="hero-clouds" aria-hidden="true"></div>
+</section>
+
+<!-- 学理 Learn -->
+<section id="learn" class="section">
+  <header class="sec-head reveal">
+    <h2 class="sec-title">学理</h2>
+    <p class="sec-en">LEARN · 技术路线 / 学习资源 / 政策法规</p>
+  </header>
+  <div class="tabs reveal" data-tabs="learn">
+    <button class="tab active" data-tab="routes">技术路线</button>
+    <button class="tab" data-tab="resources">学习资源</button>
+    <button class="tab" data-tab="policy">政策法规</button>
+  </div>
+  <div class="tab-panel active" data-panel="learn-routes">
+    <div class="verdict reveal" id="routes-verdict"></div>
+    <div class="route-grid" id="route-grid"></div>
+    <h3 class="sub-title reveal">能量密度：真正的瓶颈 <small>Wh/kg，数值越大越好</small></h3>
+    <div class="energy-chart reveal" id="energy-chart"></div>
+  </div>
+  <div class="tab-panel" data-panel="learn-resources">
+    <h3 class="sub-title">在线书库 <small>FAA 官方手册 · 公有领域 · 点击章节直接阅读</small></h3>
+    <div id="library"></div>
+    <h3 class="sub-title">更多免费书 <small>官方渠道在线获取</small></h3>
+    <div class="card-grid" id="free-books"></div>
+    <h3 class="sub-title">推荐书籍 <small>购买或图书馆借阅</small></h3>
+    <div class="card-grid" id="books"></div>
+    <h3 class="sub-title">公开课 <small>全部免费，按顺序学</small></h3>
+    <div class="card-grid" id="courses"></div>
+    <h3 class="sub-title">中文平台补充</h3>
+    <div class="card-grid" id="zh-media"></div>
+    <h3 class="sub-title">开源项目 <small>核心中的核心</small></h3>
+    <div class="card-grid" id="opensource"></div>
+    <h3 class="sub-title">参考设计 <small>研究别人怎么做的</small></h3>
+    <ul class="plain-list reveal" id="references"></ul>
+    <h3 class="sub-title">社区与资讯</h3>
+    <div class="card-grid" id="community"></div>
+    <h3 class="sub-title">竞赛 <small>边学边赛</small></h3>
+    <ul class="plain-list reveal" id="competitions"></ul>
+  </div>
+  <div class="tab-panel" data-panel="learn-policy">
+    <div class="timeline" id="policy-timeline"></div>
+    <div class="license-card reveal" id="license-card"></div>
+  </div>
+</section>
+
+<!-- 造物 Build -->
+<section id="build" class="section section-alt">
+  <header class="sec-head reveal">
+    <h2 class="sec-title">造物</h2>
+    <p class="sec-en">BUILD · 模拟实践 / 手工创作</p>
+  </header>
+  <div class="tabs reveal" data-tabs="build">
+    <button class="tab active" data-tab="sim">模拟实践</button>
+    <button class="tab" data-tab="craft">手工创作</button>
+  </div>
+  <div class="tab-panel active" data-panel="build-sim">
+    <div class="card-grid" id="sims"></div>
+    <h3 class="sub-title">第一年路线图 <small>理论与实践交替 · 总预算 3000 元级</small></h3>
+    <div class="roadmap" id="roadmap"></div>
+    <h3 class="sub-title">第一年总预算</h3>
+    <div class="table-wrap reveal"><table class="data-table" id="budget-table"></table></div>
+    <p class="note reveal" id="budget-note"></p>
+  </div>
+  <div class="tab-panel" data-panel="build-craft">
+    <div class="craft-guide reveal" id="fpv-guide"></div>
+    <h3 class="sub-title">供应链清单 <small>深圳本地优势</small></h3>
+    <div class="card-grid" id="supply-chain"></div>
+    <h3 class="sub-title">开源飞控 <small>必读源码</small></h3>
+    <div class="card-grid" id="firmware"></div>
+  </div>
+</section>
+
+<!-- 观业 Industry -->
+<section id="industry" class="section">
+  <header class="sec-head reveal">
+    <h2 class="sec-title">观业</h2>
+    <p class="sec-en">INDUSTRY · 公司图鉴 / 失败案例馆 / 大佬名录</p>
+  </header>
+  <div class="tabs reveal" data-tabs="industry">
+    <button class="tab active" data-tab="companies">公司图鉴</button>
+    <button class="tab tab-danger" data-tab="failures">失败案例馆</button>
+    <button class="tab" data-tab="people">大佬名录</button>
+  </div>
+  <div class="tab-panel active" data-panel="industry-companies">
+    <div class="company-grid" id="companies"></div>
+  </div>
+  <div class="tab-panel" data-panel="industry-failures">
+    <div class="failures-zone" id="failures"></div>
+  </div>
+  <div class="tab-panel" data-panel="industry-people">
+    <div class="people-grid" id="people"></div>
+  </div>
+</section>
+
+<!-- 飞行 Fly -->
+<section id="fly" class="section section-alt">
+  <header class="sec-head reveal">
+    <h2 class="sec-title">飞行</h2>
+    <p class="sec-en">FLY · 展会日历 / 体验飞行 / 御剑飞行</p>
+  </header>
+  <div class="tabs reveal" data-tabs="fly">
+    <button class="tab active" data-tab="events">展会日历</button>
+    <button class="tab" data-tab="exp">体验飞行</button>
+    <button class="tab" data-tab="sword">御剑飞行</button>
+  </div>
+  <div class="tab-panel active" data-panel="fly-events">
+    <div class="card-grid" id="events"></div>
+  </div>
+  <div class="tab-panel" data-panel="fly-exp">
+    <div class="card-grid" id="experiences"></div>
+  </div>
+  <div class="tab-panel" data-panel="fly-sword">
+    <a class="sword-card reveal" href="fly/index.html" target="_blank" rel="noopener">
+      <div class="sword-inner">
+        <p class="sword-kicker">CESIUM 3D · 自制小游戏</p>
+        <h3 class="sword-title">御剑飞行 · 深圳</h3>
+        <p class="sword-desc">驾驭飞剑掠过深圳湾、梧桐山与福田 CBD——W/S 加速、空格升降、Shift 疾驰至 1100 km/h。这是我为「扶摇计划」造的第一架“飞行器”。</p>
+        <span class="btn btn-primary">立即起飞 ↗</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<footer id="footer">
+  <p class="foot-title">扶摇计划 <span>PROJECT FUYAO</span></p>
+  <p class="foot-note">个人学习研究站点 · 内容仅供学习交流 · 图片版权见各卡片标注 · 主机型数据以各公司官方为准</p>
+  <p class="foot-note">Built with ☁ &amp; 🌿 · Hosted on GitHub Pages</p>
+</footer>
+
+<script src="data/learn.js"></script>
+<script src="data/industry.js"></script>
+<script src="data/build-fly.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,116 @@
+# 扶摇计划 · Project FuYao · Personal eVTOL Lab
+
+个人 eVTOL（电动垂直起降飞行器）学习与研发知识站。纯静态 HTML/CSS/JS，无构建步骤，可直接部署到 GitHub Pages。
+
+## 目录结构
+
+```
+site/
+├── index.html            # 主站（单页长滚动：启程/学理/造物/观业/飞行）
+├── css/style.css         # 全站样式
+├── js/main.js            # 渲染与交互（读数据文件 → 生成 DOM）
+├── data/                 # ★ 所有内容都在这里维护
+│   ├── learn.js          #   学理：技术路线、学习资源（含在线书库）、政策法规
+│   ├── industry.js       #   观业：公司图鉴、失败案例馆、大佬名录
+│   └── build-fly.js      #   造物（模拟实践/手工创作）+ 飞行（展会/体验）
+├── assets/
+│   ├── books/            # FAA 官方手册章节 PDF（公有领域）
+│   └── img/              # 公司与人物图片
+│       ├── companies/
+│       └── people/
+└── fly/                  # 「御剑飞行·深圳」Cesium 3D 游戏子页（原样托管，勿改）
+    ├── index.html
+    ├── css/  └── js/
+```
+
+## 本地预览
+
+在 `site/` 目录下任选一种：
+
+```bash
+python -m http.server 8000
+# 或
+npx serve .
+```
+
+浏览器打开 `http://localhost:8000/`。注意：直接双击 `index.html`（file:// 协议）大部分功能也能用，但建议用本地服务器预览。
+
+## 如何添加内容
+
+**原则：只改 `data/*.js`，不动 HTML/JS 渲染代码。** 页面上所有卡片、列表、时间线都由 `js/main.js` 从数据文件渲染。
+
+### 加一家公司（`data/industry.js` → `companies` 数组）
+
+```js
+{
+  id: "xxx",
+  name: "公司名",
+  country: "国家（城市）",
+  status: "上市公司（NYSE: XXX）/ 初创",
+  route: "多旋翼 / 复合翼 / 倾转旋翼 / 涵道风扇",
+  products: "机型1 / 机型2",
+  specs: { seats: "1+4", range: "约 160 km", speed: "约 320 km/h", price: "待定" },
+  features: "特点……",
+  limits: "局限……",
+  img: {                            // 没有可用图片就写 null，页面自动用占位卡
+    src: "assets/img/companies/xxx.jpg",
+    source: "https://原图来源页面 URL",
+    license: "许可说明，如 CC BY-SA 4.0（Wikimedia Commons）"
+  },
+  link: "https://公司官网"
+}
+```
+
+### 加一个失败案例（`data/industry.js` → `failures`）
+
+```js
+{ name: "", country: "", years: "2015 - 2024", route: "", funding: "",
+  story: "失败经过", lessons: ["教训1", "教训2"], img: { src, source, license } /* 或 null */ }
+```
+
+### 加一位人物（`data/industry.js` → `people`）
+
+```js
+{ name: "", org: "职务", bio: "简介",
+  img: { src: "assets/img/people/xxx.jpg", source: "...", license: "..." },  // 或 null → 自动首字母头像
+  x: { url: "https://x.com/xxx", note: "个人 X 账号（已核实）/ 公司官方账号" } }
+```
+
+### 加一个展会 / 体验（`data/build-fly.js` → `DATA_FLY`）
+
+```js
+{ name: "展会名", date: "2026-09-16 至 09-17", location: "场馆", distance: "本地",
+  desc: "……", url: "https://官网", hot: true }   // hot=true 会有高亮顶条
+```
+
+### 给在线书库加一本书（`data/learn.js` → `library`）
+
+```js
+{ id: "xxx", title: "书名", en: "English Title", code: "FAA-H-XXXX-XX",
+  desc: "简介", source: "https://官方页面",
+  chapters: [ { file: "assets/books/xxx_ch01.pdf", title: "第 1 章 · …", en: "..." } ] }
+```
+
+PDF 放入 `assets/books/`（单文件必须 < 100MB，GitHub 单文件上限）。
+
+### 图片规范
+
+- 优先 Wikimedia Commons（注意记录许可），其次公司官网 Press/Media Kit；
+- 下载后放入对应目录，**务必压缩**（宽 ≤1600px，JPG 质量 ~82）；
+- 数据文件里必须填 `source`（来源 URL）与 `license`，页面图片下方会自动标注。
+
+## 发布到 GitHub Pages
+
+`site/` 即仓库根目录（对应 `https://maxwelllee.github.io/`）：
+
+```bash
+cd site
+git init && git add -A && git commit -m "扶摇计划首版"
+git branch -M main
+git remote add origin git@github.com:maxwelllee/maxwelllee.github.io.git
+git push -u origin main
+```
+
+推送到 `maxwelllee.github.io` 仓库的 `main` 分支后，GitHub Pages 自动生效（无需任何设置）。所有资源均为相对路径，根路径部署可直接工作。
+
+> 发布前注意 `assets/books/` 约几十 MB PDF + `fly/` 游戏资源，均在 GitHub 限制内；单文件均 < 100MB。

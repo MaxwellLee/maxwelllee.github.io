@@ -1,0 +1,93 @@
+html, body, #cesiumContainer {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  overflow: hidden; background: #050a12;
+  font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+#cesiumContainer canvas { cursor: crosshair; }
+
+/* 左上角仪表 */
+#hud {
+  position: fixed; top: 16px; left: 16px; z-index: 5;
+  color: #e8f6ff; background: rgba(8, 20, 34, .45);
+  border: 1px solid rgba(120, 200, 255, .25); border-radius: 10px;
+  padding: 10px 16px; font-size: 14px; line-height: 1.8;
+  backdrop-filter: blur(4px); pointer-events: none; min-width: 180px;
+  text-shadow: 0 1px 2px #000;
+}
+#hud b { color: #8fd8ff; font-weight: 600; margin-right: 6px; }
+#hud span { font-family: Consolas, monospace; }
+
+/* 右上角传送点 */
+#spots {
+  position: fixed; top: 16px; right: 16px; z-index: 5;
+  color: #cfe4f5; background: rgba(8, 20, 34, .45);
+  border: 1px solid rgba(120, 200, 255, .2); border-radius: 10px;
+  padding: 8px 14px; font-size: 12px; line-height: 1.7;
+  pointer-events: none; text-align: right;
+}
+#spots .t { color: #8fd8ff; margin-bottom: 2px; }
+
+/* 准星 */
+#crosshair {
+  position: fixed; left: 50%; top: 50%; z-index: 4;
+  width: 6px; height: 6px; margin: -3px 0 0 -3px;
+  border-radius: 50%; background: rgba(200, 240, 255, .9);
+  box-shadow: 0 0 6px 2px rgba(120, 200, 255, .7);
+  pointer-events: none;
+}
+
+/* 地点闪现横幅 */
+#banner {
+  position: fixed; left: 50%; top: 24%; transform: translateX(-50%);
+  z-index: 6; font-size: 34px; letter-spacing: 10px; color: #eaf6ff;
+  text-shadow: 0 0 18px rgba(90, 190, 255, .9), 0 2px 6px #000;
+  opacity: 0; transition: opacity .4s; pointer-events: none;
+}
+#banner.show { opacity: 1; }
+
+/* 底部按键提示 */
+#hint {
+  position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 5; color: rgba(210, 235, 250, .8); font-size: 12px;
+  background: rgba(8, 20, 34, .35); padding: 5px 14px; border-radius: 14px;
+  pointer-events: none; white-space: nowrap;
+}
+
+/* 帮助 */
+#help {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 8; color: #e8f6ff; background: rgba(6, 16, 28, .9);
+  border: 1px solid rgba(120, 200, 255, .35); border-radius: 12px;
+  padding: 20px 28px; font-size: 14px;
+}
+#help h3 { margin: 0 0 10px; color: #8fd8ff; letter-spacing: 4px; }
+#help td { padding: 3px 12px 3px 0; }
+#help td:first-child { color: #9fd0ee; font-family: Consolas, monospace; }
+
+/* 开始 / 暂停遮罩 */
+#overlay, #pause {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(10, 24, 42, .55), rgba(4, 10, 20, .92));
+  cursor: pointer; user-select: none;
+}
+#pause { background: rgba(4, 10, 20, .45); z-index: 9; }
+.panel { text-align: center; color: #d9ecfa; padding: 40px; }
+.panel h1 {
+  font-size: 52px; letter-spacing: 18px; margin: 0 0 6px;
+  color: #cfe9ff; text-shadow: 0 0 30px rgba(77, 178, 255, .8);
+  font-weight: 600;
+}
+.panel .sub { color: #8fb8d8; letter-spacing: 6px; margin: 0 0 28px; }
+.panel .keys { color: #b9d6ea; font-size: 14px; margin: 6px 0; }
+.panel .go {
+  margin-top: 30px; font-size: 18px; color: #ffe9b0;
+  text-shadow: 0 0 14px rgba(255, 200, 90, .6); letter-spacing: 3px;
+}
+.panel .note { margin-top: 22px; font-size: 12px; color: #6f8ba3; }
+.panel.small .go { margin: 0; }
+
+.hidden { display: none !important; }
+
+/* Cesium 版权信息弱化 */
+.cesium-credit-container { opacity: .45; }
