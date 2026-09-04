@@ -264,35 +264,6 @@
   }, { rootMargin: "-40% 0px -55% 0px" });
   secs.forEach((s) => spy.observe(s));
 
-  /* ================= Hero：御剑飞行实时 3D 封面 =================
-   * 桌面端且支持 WebGL：等首屏加载完再挂载 iframe（cover 模式），
-   * iframe load 后再等 3 秒让场景出画，然后渐隐切换。
-   * 小屏 / 无 WebGL：不加载 iframe，保留静态海报（点击仍可进游戏）。 */
-  (function heroCover() {
-    var hero = document.getElementById("home");
-    var frame = document.getElementById("hero-frame");
-    if (!hero || !frame) return;
-    var smallScreen = matchMedia("(max-width: 767px)").matches;
-    var webgl = false;
-    try {
-      var c = document.createElement("canvas");
-      webgl = !!(c.getContext("webgl2") || c.getContext("webgl"));
-    } catch (e) { webgl = false; }
-    if (smallScreen || !webgl) return;
-
-    var booted = false;
-    function boot() {
-      if (booted) return;
-      booted = true;
-      frame.addEventListener("load", function () {
-        setTimeout(function () { hero.classList.add("live"); }, 3000);
-      });
-      frame.src = "fly/index.html?cover=1";
-    }
-    if (document.readyState === "complete") setTimeout(boot, 1200);
-    else addEventListener("load", function () { setTimeout(boot, 1200); });
-  })();
-
   /* ================= 交互：滚动渐显 + 能量条动画 ================= */
   const io = new IntersectionObserver((ents) => {
     ents.forEach((en) => {

@@ -11,6 +11,10 @@ window.KIMI_FLY = {
   imagery: "auto",
 
   // 【地名注记】天地图 API key（已配置）。注记在高空显示、低空自动淡出
+  // ⚠️ 若打开游戏一直停在灰绿模糊地面（影像加载失败），多半是此公共 key
+  //   当日配额耗尽：请到 https://console.tianditu.gov.cn/ 免费注册并创建
+  //   "浏览器端"应用，把新 key 替换到下面即可。代码已带容错：天地图连续
+  //   失败会自动切换 Esri 底图，Esri 深层叠加连续失败会自动停止请求。
   tiandituTk: "c745c1ea4c73feb2d08ff62589582cf7",
   tiandituLabel: true,
 

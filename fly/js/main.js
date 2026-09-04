@@ -184,6 +184,29 @@
       annoLayer = new Cesium.ImageryLayer(tdtProvider("cia_w"), { show: false });
     }
 
+    /* 瓦片容错：某源连续失败即降级，绝不阻塞在"灰绿空地"上。
+     *  - 天地图打底失败 30 次（如 key 配额耗尽）→ 撤掉天地图，Esri 升为全量底图
+     *  - Esri 深层叠加失败 30 次（国外节点慢/被重置）→ 移除叠加层，停止请求 */
+    var tdtFails = 0, esriFails = 0;
+    function watchFails(provider, onFail) {
+      if (!provider || !provider.errorEvent) return;
+      provider.errorEvent.addEventListener(function () {
+        if (provider === esriProvider) {
+          if (++esriFails === 30) onFail();
+        } else if (++tdtFails === 30) onFail();
+      });
+    }
+    if (baseLayer && baseLayer.imageryProvider) {
+      watchFails(baseLayer.imageryProvider, function () {
+        // 天地图底图挂了：换 Esri 全量底图
+        try { viewer.imageryLayers.remove(baseLayer, true); } catch (e) {}
+        if (esriProvider) {
+          viewer.imageryLayers.addImageryProvider(esriProvider, 0);
+          console.warn("天地图影像连续失败，已切换 Esri 底图");
+        }
+      });
+    }
+
     viewer = new Cesium.Viewer("cesiumContainer", {
       baseLayer: baseLayer,
       baseLayerPicker: false,
@@ -204,6 +227,14 @@
 
     if (esriDeepLayer) viewer.imageryLayers.add(esriDeepLayer);
     if (annoLayer) viewer.imageryLayers.add(annoLayer);
+
+    // Esri 深层叠加连续失败 → 移除叠加层，停止请求（保住天地图底图）
+    if (esriDeepLayer) {
+      watchFails(esriProvider, function () {
+        try { viewer.imageryLayers.remove(esriDeepLayer, true); } catch (e) {}
+        console.warn("Esri 深层影像连续失败，已停止叠加（保留天地图底图）");
+      });
+    }
 
     // 瓦片缓存加大：回头再看已加载区域不再重新下载
     scene.globe.tileCacheSize = 400;
