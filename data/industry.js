@@ -122,7 +122,7 @@ window.DATA_INDUSTRY = {
       specs: { seats: "1 飞行员 + 5 乘客", range: "约 200-400 km（不同版本）", speed: "约 235 km/h", price: "未公开" },
       features: "客运级复合翼代表，VE25 定位城市群空中出行，已获南航通航等数百架意向订单，团队多来自商飞/航空体制内。",
       limits: "起步晚于头部，取证进度与资金厚度均待观察。",
-      img: null,
+      img: { src: "assets/img/companies/volant_ve25.jpg", source: "https://www.aamshanghai.com/zigong-changqi-ziben-wolante-qifei2026.html", license: "VE25-100 原型机下线仪式照片（自贡创发集团/沃兰特，经 AAM Shanghai 转载），仅作学习展示" },
       link: "https://www.volantaerotech.com/"
     },
     {
@@ -203,7 +203,7 @@ window.DATA_INDUSTRY = {
       funding: "获波音、捷蓝风投支持，融资数千万美元",
       story: "不是 eVTOL，而是电动化支线航空的先驱：计划用混动电推进把 12 座支线飞行成本砍半，波音与捷蓝都投了钱。2018 年资金链断裂、公司停摆，与波音还爆发了技术窃取诉讼。",
       lessons: ["混动系统的复杂度可能吃掉电推进的所有收益", "绑定产业资本是双刃剑：战略转向时初创公司最先被牺牲", "“先货运/先支线”的曲线救国，同样需要穿越资本寒冬"],
-      img: null
+      img: { src: "assets/img/companies/zunum_za10.jpg", source: "https://www.ainonline.com/aviation-news/air-transport/2017-10-05/zunum-details-plans-first-hybrid-electric-regional-aircraft", license: "Zunum ZA10 概念渲染图（图：Zunum Aero，经 AINonline 报道），仅作学习展示" }
     },
     {
       name: "AeroMobil",
@@ -230,7 +230,7 @@ window.DATA_INDUSTRY = {
       name: "Adam Goldstein",
       org: "Archer Aviation 联合创始人 / CEO",
       bio: "与 Brett Adcock 共同创办人才平台 Vettery（1 亿美元售出）后，2018 年跨界创办 Archer。前对冲基金背景，擅长资本运作与叙事。",
-      img: null,
+      img: { src: "assets/img/people/adam_goldstein.jpg", source: "https://www.wallpaper.com/transportation/archer-aviation-interview-midnight-evtol-aircraft", license: "Wallpaper* 专访配图（图注：Archer CEO Adam Goldstein 与 Midnight），仅作学习展示" },
       x: { url: "https://x.com/ArcherAviation", note: "未找到可核实的个人 X 账号，此为 Archer 公司官方账号" }
     },
     {
@@ -244,14 +244,14 @@ window.DATA_INDUSTRY = {
       name: "胡华智",
       org: "亿航智能创始人 / 董事长 / CEO",
       bio: "航模爱好者出身，早年做应急指挥调度系统，2014 年创立亿航，把“无人驾驶载人航空器”从 PPT 做到全球首个三证齐全。",
-      img: null,
+      img: { src: "assets/img/people/hu_huazhi.jpg", source: "http://www.caacnews.com.cn/special/7848/8049/20dln10/202501/t20250115_1384331.html", license: "中国民航网《对话胡华智》专访配图（右侧人物为胡华智，已裁切），仅作学习展示" },
       x: { url: "https://x.com/ehang", note: "未找到可核实的个人 X 账号，此为亿航公司官方账号" }
     },
     {
       name: "赵德力",
       org: "小鹏汇天创始人",
       bio: "湖南农村出身，高中辍学，当过保安、房产中介、餐馆老板，痴迷航模后卖房创业做飞行摩托。2020 年与何小鹏联手成立小鹏汇天——“个人飞行器”精神最纯粹的中国样本。",
-      img: null,
+      img: { src: "assets/img/people/zhao_deli.jpg", source: "http://www.caacnews.com.cn/special/7848/8049/20dln10/202501/t20250113_1384224.html", license: "中国民航网《对话赵德力》专访配图，仅作学习展示" },
       x: { url: "https://x.com/XPENG_AEROHT", note: "未找到可核实的个人 X 账号，此为小鹏汇天公司官方账号" }
     },
     {
@@ -265,21 +265,21 @@ window.DATA_INDUSTRY = {
       name: "Tomasz Patan",
       org: "Jetson 联合创始人 / CTO",
       bio: "波兰工程师，Jetson One 的总设计师，常年亲自驾驶原型机做极限测试（包括载人 eVTOL 竞速）。另有隐身创业项目 Volonaut Airbike。",
-      img: null,
+      img: { src: "assets/img/people/tomasz_patan.jpg", source: "https://www.aviationtoday.com/2022/09/13/jetson-cto-talks-new-testing-facility-rd-evtol-production/", license: "Aviation Week (Aviation Today) 报道配图（Photo: Jetson），仅作学习展示" },
       x: { url: "https://x.com/TomaszPatan", note: "个人 X 账号（已核实）" }
     },
     {
       name: "Kyle Clark",
       org: "Beta Technologies 创始人 / CEO",
       bio: "航空航天工程师、飞行员，前职业冰球运动员。以“先造能赚钱的电动飞机”的务实哲学著称，坚持不 SPAC、自建充电网络。",
-      img: null,
+      img: { src: "assets/img/people/kyle_clark.jpg", source: "https://www.salt.org/speakers/kyle-clark", license: "SALT 论坛演讲者官方头像，仅作学习展示" },
       x: { url: "https://www.beta.team/", note: "未找到可核实的个人 X 账号，此为 Beta 公司官网" }
     },
     {
       name: "郭亮",
       org: "沃飞长空 CEO / 首席科学家",
       bio: "电子科大研究员、博士，曾率团队做出参与神舟飞船返回舱搜救的工业无人机，现执掌吉利旗下沃飞长空，主攻 AE200 载人 eVTOL 取证。",
-      img: null,
+      img: { src: "assets/img/people/guo_liang.jpg", source: "http://www.caacnews.com.cn/special/7848/8049/20dln10/202506/t20250605_1387881.html", license: "中国民航网《对话郭亮》专访配图，仅作学习展示" },
       x: { url: "https://www.aerofugia.com/", note: "未找到 X 账号，此为沃飞长空官网" }
     }
   ]
