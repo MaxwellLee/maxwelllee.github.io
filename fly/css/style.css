@@ -91,3 +91,14 @@ html, body, #cesiumContainer {
 
 /* Cesium 版权信息弱化 */
 .cesium-credit-container { opacity: .45; }
+
+/* ============ 封面模式（?cover=1，嵌入首页做实时背景） ============ */
+html.cover #hud, html.cover #spots, html.cover #crosshair,
+html.cover #banner, html.cover #hint, html.cover #help,
+html.cover #overlay, html.cover #pause { display: none !important; }
+html.cover #cesiumContainer canvas { cursor: default; }
+/* 巡航折返时的淡出遮罩 */
+#coverfade {
+  position: fixed; inset: 0; z-index: 999; background: #05070c;
+  opacity: 0; pointer-events: none; transition: opacity 1.1s ease;
+}

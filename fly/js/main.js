@@ -10,6 +10,19 @@
   var CFG = window.KIMI_FLY || {};
   var ELLIPSOID = Cesium.Ellipsoid.WGS84;
 
+  /* ---------------- 封面模式（嵌入首页 iframe：?cover=1） ----------------
+   * 无人值守的电影式巡航：隐藏 UI、跳过点击开始、禁用输入，
+   * 第三人称 + 傍晚光照 + 深圳湾→福田CBD 方向自动巡航。
+   * 正常模式（无 cover 参数）行为完全不受影响。 */
+  var COVER = /[?&]cover=1\b/.test(location.search);
+  // 深圳湾传送点（SPOTS[3]）朝福田CBD（东北偏东约 66°）的巡航起点
+  var COVER_HOME = { name: "深圳湾", lon: 113.9480, lat: 22.4930, alt: 430, hdg: 66, pitch: -5 };
+  var COVER_SPEED = 38;      // m/s，电影式缓行
+  var COVER_LEG = 200;       // 每段巡航秒数，之后淡出折返
+  var COVER_BASE_ALT = 430;  // 巡航基准高度
+  var coverT = 0;
+  var coverFade = null;
+
   /* ---------------- 地点 ---------------- */
   var SPAWN = { name: "罗湖上空", lon: 114.1220, lat: 22.5590, alt: 300, hdg: 35, pitch: -6 };
   var SPOTS = [
@@ -245,7 +258,19 @@
 
     buildSword();
     buildTrail();
-    bindInput(scene.canvas);
+
+    if (COVER) {
+      // 封面模式：隐藏全部 UI，第三人称 + 傍晚 + 深圳湾机位，自动巡航
+      document.documentElement.classList.add("cover");
+      S.thirdPerson = true;
+      teleport(COVER_HOME);
+      applyLight(2); // 傍晚 17:45 金光
+      coverFade = document.createElement("div");
+      coverFade.id = "coverfade";
+      document.body.appendChild(coverFade);
+    } else {
+      bindInput(scene.canvas);
+    }
 
     scene.preUpdate.addEventListener(onFrame);
     step(0.016); // 先摆好相机
@@ -505,6 +530,37 @@
     banner(spot.name);
   }
 
+  /* ================= 封面巡航运镜（仅 cover=1） =================
+   * 沿深圳湾海岸线向福田CBD方向缓慢前飞，航向轻微摇摆、
+   * 高度正弦起伏、微微压坡度；每飞 COVER_LEG 秒淡出回起点循环。 */
+  function coverCruise(dt) {
+    coverT += dt;
+    var baseHdg = Cesium.Math.toRadians(COVER_HOME.hdg);
+    var hdg = baseHdg + Math.sin(coverT * 0.11) * 0.05 + Math.sin(coverT * 0.031) * 0.02;
+    var dhg = hdg - S.heading;
+    S.heading += dhg * Math.min(1, dt * 1.2);
+
+    S.pitch = Cesium.Math.toRadians(-5 + Math.sin(coverT * 0.17) * 1.2);
+    S.roll = Math.sin(coverT * 0.15) * 0.06;
+
+    // 直接设定速度（覆盖阻尼），保持匀速电影感
+    var cp = Math.cos(S.pitch);
+    S.vel.e = Math.sin(S.heading) * cp * COVER_SPEED;
+    S.vel.n = Math.cos(S.heading) * cp * COVER_SPEED;
+    var altTarget = COVER_BASE_ALT + Math.sin(coverT * 0.09) * 25;
+    S.vel.u = Cesium.Math.clamp((altTarget - S.carto.height) * 0.6, -6, 6);
+
+    // 巡航一段后淡出 → 回深圳湾上空 → 淡入
+    if (coverT > COVER_LEG) {
+      coverT = 0;
+      if (coverFade) coverFade.style.opacity = "1";
+      setTimeout(function () {
+        teleport(COVER_HOME);
+        setTimeout(function () { if (coverFade) coverFade.style.opacity = "0"; }, 250);
+      }, 1300);
+    }
+  }
+
   function banner(text) {
     var el = document.getElementById("banner");
     el.textContent = text;
@@ -605,6 +661,8 @@
       if (keys.Space) { S.vel.u += TUNE.accelVert * dt; hasInput = true; }
       if (keys.KeyC || keys.ControlLeft) { S.vel.u -= TUNE.accelVert * dt; hasInput = true; }
     }
+
+    if (COVER) coverCruise(dt); // 封面模式：无人自动巡航
 
     // --- 阻尼与极速 ---
     var dragK = hasInput ? TUNE.drag : TUNE.dragIdle;

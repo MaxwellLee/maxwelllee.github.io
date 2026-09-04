@@ -9,6 +9,8 @@
 <script>
   // 必须在加载 Cesium.js 之前指定基地址
   window.CESIUM_BASE_URL = "https://cdn.jsdelivr.net/npm/cesium@1.111.0/Build/Cesium/";
+  // 封面模式（首页 iframe 嵌入）：尽早标记，避免 UI 闪显
+  if (/[?&]cover=1\b/.test(location.search)) document.documentElement.classList.add("cover");
 </script>
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.111.0/Build/Cesium/Cesium.js"></script>
 </head>

@@ -26,7 +26,14 @@
 </header>
 
 <!-- 启程 Home -->
-<section id="home" class="hero">
+<section id="home" class="hero hero-live">
+  <!-- 实时 3D 封面：海报照片（加载期/兜底）+ 御剑飞行 cover 模式 iframe -->
+  <div class="hero-media" aria-hidden="true">
+    <img class="hero-poster" src="assets/img/shenzhen_dusk.jpg" alt="">
+    <iframe id="hero-frame" class="hero-frame" title="御剑飞行 · 深圳湾实时巡航" loading="lazy" tabindex="-1" scrolling="no"></iframe>
+  </div>
+  <a class="hero-click" href="fly/index.html" target="_blank" rel="noopener" aria-label="进入御剑飞行 · 深圳"></a>
+  <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-inner reveal">
     <p class="hero-kicker">Personal eVTOL Lab · Shenzhen</p>
     <h1 class="hero-title">扶摇<span class="hero-title-light">计划</span></h1>
@@ -34,11 +41,10 @@
     <p class="hero-tag">「抟扶摇而上者九万里」—— 从一间书房开始的个人电动垂直起降飞行器（eVTOL）学习与研发实验。</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#learn">开始探索</a>
-      <a class="btn btn-ghost" href="fly/index.html" target="_blank" rel="noopener">御剑飞行 · 深圳 3D ↗</a>
     </div>
+    <p class="hero-hint">背景为「御剑飞行 · 深圳」实时 3D 巡航 · 点击背景仗剑起飞 ↗</p>
   </div>
   <div class="hero-cards reveal" id="home-cards"></div>
-  <div class="hero-clouds" aria-hidden="true"></div>
 </section>
 
 <!-- 学理 Learn -->
@@ -142,7 +148,6 @@
   <div class="tabs reveal" data-tabs="fly">
     <button class="tab active" data-tab="events">展会日历</button>
     <button class="tab" data-tab="exp">体验飞行</button>
-    <button class="tab" data-tab="sword">御剑飞行</button>
   </div>
   <div class="tab-panel active" data-panel="fly-events">
     <div class="card-grid" id="events"></div>
@@ -150,16 +155,7 @@
   <div class="tab-panel" data-panel="fly-exp">
     <div class="card-grid" id="experiences"></div>
   </div>
-  <div class="tab-panel" data-panel="fly-sword">
-    <a class="sword-card reveal" href="fly/index.html" target="_blank" rel="noopener">
-      <div class="sword-inner">
-        <p class="sword-kicker">CESIUM 3D · 自制小游戏</p>
-        <h3 class="sword-title">御剑飞行 · 深圳</h3>
-        <p class="sword-desc">驾驭飞剑掠过深圳湾、梧桐山与福田 CBD——W/S 加速、空格升降、Shift 疾驰至 1100 km/h。这是我为「扶摇计划」造的第一架“飞行器”。</p>
-        <span class="btn btn-primary">立即起飞 ↗</span>
-      </div>
-    </a>
-  </div>
+  <p class="fly-fallback reveal">封面未加载？<a href="fly/index.html" target="_blank" rel="noopener">从这里直接进入「御剑飞行 · 深圳」→</a></p>
 </section>
 
 <footer id="footer">
