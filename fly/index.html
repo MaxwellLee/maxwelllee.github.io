@@ -7,18 +7,24 @@
   <link rel="icon" href="data:,">
   <title>御剑深圳 · 扶摇计划</title>
   <link rel="modulepreload" href="./src/three.js">
-  <link rel="modulepreload" href="./src/game.js">
   <link rel="preload" href="./models/fuyao.glb" as="fetch" crossorigin>
-  <script type="module" src="./src/city-data.js"></script>
+  <script type="module" src="./src/city-data.js?v=20261203"></script>
   <link rel="stylesheet" href="./styles.css">
-  <link rel="stylesheet" href="./flight.css">
-  <script type="module" src="./src/main.js"></script>
+  <link rel="stylesheet" href="./flight.css?v=20261203">
+  <script type="module" src="./src/game.js?v=20261203" onerror="document.getElementById('loadmsg').textContent='飞行程序下载失败，请重试。';document.getElementById('load-retry').hidden=false"></script>
   <script defer src="./flight-ui.js"></script>
 </head>
 <body>
   <main id="app" aria-label="深圳三维御剑飞行场景"></main>
-  <div id="loading" role="status"><div class="load-title">御剑深圳</div><div id="loadver">正在准备城市场景</div><div class="bar"><i id="loadbar"></i></div><div id="loadmsg"></div></div>
-  <div class="hud" id="title"><i aria-hidden="true"></i><div>御剑深圳<small>扶摇计划</small></div></div>
+  <div id="loading">
+    <a class="load-home" href="../#home" target="_top">← 扶摇计划</a>
+    <div class="load-title">御剑深圳</div>
+    <div id="loadver">正在准备城市场景</div>
+    <div class="bar"><i id="loadbar"></i></div>
+    <div id="loadmsg" role="status"></div>
+    <button type="button" id="load-retry" hidden onclick="location.reload()">重新载入</button>
+  </div>
+  <div class="hud" id="title"><i aria-hidden="true"></i><div>御剑深圳<small><a href="../#home" target="_top" aria-label="返回扶摇计划首页">← 扶摇计划</a></small></div></div>
   <div class="hud" id="status"><div id="mode">御剑巡航</div><div id="coord"></div><div id="fps"></div></div>
   <div class="hud" id="near"></div>
   <div id="visor" hidden></div>
@@ -34,7 +40,7 @@
     <input id="searchin" type="search" aria-label="搜索深圳地标" placeholder="输入地点，如平安金融中心" autocomplete="off" spellcheck="false">
     <div id="searchlist"></div><button id="searchclear" type="button">清除航点</button>
   </section>
-  <div class="hud" id="clickhint">点击画面，仗剑起飞</div>
+  <div class="hud" id="clickhint"></div>
   <div id="sword-controls">
     <button type="button" id="dash-button"><span><kbd>E</kbd> 御风突进</span><small id="dash-status">就绪</small></button>
     <div id="help"><span><b>WASD</b> 移动</span><span><b>空格 / Ctrl</b> 升降</span><span><b>Shift</b> 疾飞</span><span><b>F</b> 寻路</span><span><b>Esc</b> 释放鼠标</span></div>

@@ -20,10 +20,10 @@
     { zh: "造物", en: "Build", desc: "模拟器练手、第一年路线图、装机与供应链", href: "#build" },
     { zh: "观业", en: "Industry", desc: "11 家公司图鉴、6 个失败案例、9 位大佬", href: "#industry" },
     { zh: "飞行", en: "Fly", desc: "展会日历、体验飞行、御剑飞行 3D", href: "#fly" },
-    { zh: "御剑", en: "Fly 3D", desc: "从会展中心起飞，御剑穿行深圳", href: "#fly-sword" }
+    { zh: "御剑", en: "Fly 3D", desc: "从会展中心起飞，御剑穿行深圳", href: "fly/" }
   ];
   $("#home-cards").innerHTML = homeCards.map((c) => `
-    <a class="home-card" href="${c.href}" ${c.blank ? 'target="_blank" rel="noopener"' : ""}>
+    <a class="home-card" href="${c.href}">
       <b>${c.zh}</b><small>${c.en}</small><p>${c.desc}</p>
     </a>`).join("");
 

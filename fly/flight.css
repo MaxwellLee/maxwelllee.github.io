@@ -6,6 +6,8 @@ button:focus-visible,a:focus-visible {outline:2px solid var(--gold);outline-offs
 #app canvas {touch-action:none}
 #loading {background:linear-gradient(90deg,#101e29eb,#101e2938),url("./cover-day.jpg") center/cover,#1b3038;align-items:flex-start;padding:9vw}
 .load-title {font:600 clamp(44px,7vw,92px)/1.4 SimSun,serif;letter-spacing:.12em;text-shadow:0 1px 5px #061017}
+.load-home {position:absolute;top:20px;left:20px;color:var(--ink);font-size:14px;text-decoration:none;padding:8px;background:var(--glass);border-radius:4px}
+#load-retry {margin-top:14px;padding:6px 12px;color:var(--ink);border:1px solid var(--line);background:var(--glass);border-radius:4px}
 #loadver,#loadmsg {color:#eedec1;font-size:13px;letter-spacing:.09em}
 #loading .bar {background:#f7efd142;width:min(230px,70vw)}
 #loading .bar i {background:var(--gold)}
@@ -13,6 +15,8 @@ button:focus-visible,a:focus-visible {outline:2px solid var(--gold);outline-offs
 #title {top:18px;left:20px;display:flex;gap:11px;align-items:center;padding:8px 15px;font:600 26px/1.2 SimSun,serif;letter-spacing:.1em}
 #title i {height:40px;width:14px;background:linear-gradient(90deg,#daa852,#ffe8a8);clip-path:polygon(50% 0,66% 31%,60% 67%,100% 62%,96% 74%,57% 77%,55% 91%,65% 98%,35% 98%,45% 91%,43% 77%,4% 74%,0 62%,40% 67%,34% 31%)}
 #title small {padding-top:3px;letter-spacing:.13em;color:var(--gold);font:11px/1.5 sans-serif}
+#title small a {color:inherit;pointer-events:auto;text-decoration:none}
+#title small a:hover {text-decoration:underline}
 #status {top:18px;right:20px;padding:8px 13px;font-size:12px}
 #mode {color:var(--jade);font-size:14px}
 #fps {color:#d2d7cd;font-size:10px}

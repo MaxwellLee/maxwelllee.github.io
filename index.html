@@ -7,7 +7,7 @@
 <meta name="description" content="扶摇计划：一个深圳的 eVTOL 个人学习与研发知识站——技术路线、学习资源、政策法规、动手实践、行业观察与飞行体验。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -31,15 +31,15 @@
   <div class="hero-media" aria-hidden="true">
     <img class="hero-poster" src="assets/img/shenzhen_dusk.jpg" alt="">
   </div>
-  <a class="hero-click" href="#fly-sword" aria-label="进入御剑飞行 · 深圳"></a>
+  <a class="hero-click" href="fly/" aria-label="进入御剑飞行 · 深圳"></a>
   <div class="hero-veil" aria-hidden="true"></div>
-  <div class="hero-inner reveal">
+  <div class="hero-inner">
     <p class="hero-kicker">Personal eVTOL Lab · Shenzhen</p>
     <h1 class="hero-title">扶摇<span class="hero-title-light">计划</span></h1>
     <p class="hero-tag">「抟扶摇而上者九万里」—— 从一间书房开始的个人电动垂直起降飞行器（eVTOL）学习与研发实验。</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#learn">开始探索</a>
-      <a class="btn btn-ghost" href="#fly-sword">御剑飞行 ↓</a>
+      <a class="btn btn-ghost" href="fly/">御剑飞行</a>
     </div>
     <p class="hero-hint">背景为深圳湾傍晚 · 点击背景仗剑起飞</p>
   </div>
@@ -156,7 +156,7 @@
   </div>
   <div class="tab-panel" id="fly-sword" data-panel="fly-sword">
     <div class="flight-actions">
-      <a href="fly/" target="_blank" rel="noopener">独立窗口打开 ↗</a>
+      <a href="fly/">进入飞行页</a>
       <button type="button" id="flight-fullscreen" hidden>全屏飞行</button>
     </div>
     <div id="flight-stage"></div>
@@ -183,6 +183,6 @@
 <script src="data/learn.js"></script>
 <script src="data/industry.js"></script>
 <script src="data/build-fly.js"></script>
-<script src="js/main.js"></script>
+<script src="js/main.js?v=20261203"></script>
 </body>
 </html>

@@ -8,6 +8,7 @@
  */
 
 import {SwordFlight} from './sword-flight.js';
+import {futianPlaces} from './futian-places.js';
 import {
   AnimationMixer,
   Box3,
@@ -1302,7 +1303,17 @@ function Rd() {
   });
 }
 
-var zd = 400;
+var zd = 800;
+
+function freezeCityTransforms(group) {
+  // Road tiles and building batches use baked coordinates. A parent can still
+  // reposition a whole streamed block without recalculating local transforms.
+  group.traverse(object => {
+    object.updateMatrix();
+    object.matrixAutoUpdate = false;
+  });
+  return group;
+}
 
 function Bd(e) {
   let t = [];
@@ -1477,7 +1488,7 @@ function Wd(e, t = new Set(), n = {}) {
     r.renderOrder = 5, r.userData.key = e, u.set(e, r), c.add(r);
   }
   return c.userData.tris = l, {
-    group: c,
+    group: freezeCityTransforms(c),
     colliders: i,
     material: s,
     details: a,
@@ -1527,7 +1538,8 @@ function qd(e) {
       d = c.length / 3;
     c.push(...e, ...t, ...n, ...r);
     for (let e = 0; e < 4; e++) l.push(i, a, s);
-    u.push(d, d + 1, d + 2, d, d + 2, d + 3, d, d + 2, d + 1, d, d + 3, d + 2);
+    // The bridge material is already double-sided.
+    u.push(d, d + 1, d + 2, d, d + 2, d + 3);
   };
   for (let o of e.roads) {
     let [e, p, m, h, g, _, v] = o,
@@ -1542,7 +1554,12 @@ function qd(e) {
       if (S.length) {
         let [e, r] = S[S.length - 1],
           i = Math.hypot(t - e, n - r),
-          a = Math.floor(i / 15);
+          // All terrain outside the hill is level. Keep the OSM corners there and
+          // only subdivide bridges and segments crossing uneven ground.
+          hillPad = 760 + p,
+          onHill = Math.min(e, t) <= nd.x + hillPad && Math.max(e, t) >= nd.x - hillPad &&
+            Math.min(r, n) <= nd.z + hillPad && Math.max(r, n) >= nd.z - hillPad,
+          a = _ || onHill ? Math.floor(i / 15) : 1;
         for (let i = 1; i < a; i++) S.push([e + (t - e) * i / a, r + (n - r) * i / a]);
       }
       S.push([t, n]);
@@ -1573,7 +1590,7 @@ function qd(e) {
     // A whole-city draw per road class defeats frustum culling. Keep each road intact,
     // including long curves and bridges, and bound nearby meshes from their actual vertices.
     let midpoint = S[Math.floor(S.length / 2)];
-    let tileKey = b + ":" + Math.floor(midpoint[0] / 9000) + ":" + Math.floor(midpoint[1] / 9000);
+    let tileKey = b + ":" + Math.floor(midpoint[0] / 1100) + ":" + Math.floor(midpoint[1] / 1100);
     let tile = roadTiles.get(tileKey);
     if (!tile) {
       tile = { kind: b, data: [[], [], [], [], []] };
@@ -1648,12 +1665,18 @@ function qd(e) {
       major: 3,
       bridge: 5
     };
-  for (let {kind: e, data} of roadTiles.values()) {
+  const ranges = {ped: 1600, minor: 2600, major: 5500, bridge: 7500};
+  const roadParts = [];
+  for (let tile of roadTiles.values()) {
+    const {kind: e, data} = tile;
     let [t, n, r, i, o] = data;
     if (!t.length) continue;
     let s = new BufferGeometry();
     s.setAttribute(`position`, new Float32BufferAttribute(t, 3)), s.setAttribute(`normal`, new Float32BufferAttribute(n, 3)), s.setAttribute(`uv`, new Float32BufferAttribute(r, 2)), s.setAttribute(`aRoad`, new Float32BufferAttribute(i, 4)), s.setIndex(o), s.computeBoundingSphere();
     let c = new Mesh(s, e === `bridge` ? m : p);
+    s.computeBoundingBox();
+    tile.bounds = s.boundingBox;
+    roadParts.push({mesh: c, bounds: tile.bounds, range: ranges[e]});
     c.renderOrder = g[e], e === `bridge` && (c.userData.cast = !0), h.add(c);
   }
   let _ = xd({
@@ -1673,6 +1696,7 @@ function qd(e) {
       geometry.computeBoundingSphere();
       let wall = new Mesh(geometry, _);
       wall.userData.cast = true;
+      roadParts.push({mesh: wall, bounds: tile.bounds, range: 3200});
       h.add(wall);
     }
     if (piers.length) {
@@ -1690,10 +1714,18 @@ function qd(e) {
         caps.setMatrixAt(index, matrix.compose(position, angle, scale));
       });
       columns.userData.cast = caps.userData.cast = true;
+      for (const mesh of [columns, caps]) roadParts.push({mesh, bounds: tile.bounds, range: 3200});
       h.add(columns, caps);
     }
   }
-  return h.userData.count = c, h.userData.bridges = l, h;
+  h.userData.updateDetail = position => {
+    for (const {mesh, bounds, range} of roadParts) {
+      const dx = Math.max(bounds.min.x - position.x, 0, position.x - bounds.max.x);
+      const dz = Math.max(bounds.min.z - position.z, 0, position.z - bounds.max.z);
+      mesh.visible = dx * dx + dz * dz < range * range;
+    }
+  };
+  return h.userData.count = c, h.userData.bridges = l, freezeCityTransforms(h);
 }
 
 var Jd = new WeakMap();
@@ -1913,7 +1945,7 @@ var Qd = 1024,
       let s = this.group = new Group(),
         c = new PlaneGeometry(9e4, 9e4, 1, 1);
       c.rotateX(-Math.PI / 2);
-      let u = new Mesh(c, Pd(o(Zd(e, i, a)), i));
+      let u = new Mesh(c, Pd(o(Zd(e.overview || e, i, Math.min(a,2048), {drawRoads:true})), i));
       u.position.y = -0.6, u.renderOrder = 0, s.add(u);
       let d = cd(),
         f = 1520,
@@ -2432,7 +2464,7 @@ function Sp() {
       onReady: null
     },
     i = new GLTFLoader();
-  yp.forEach((e, t) => {
+  flightPainted.then(() => yp.forEach((e, t) => {
     i.loadAsync(`./models/trees/` + e.name + `-near.glb`).then(e => {
       let n = null;
       e.scene.updateMatrixWorld(!0), e.scene.traverse(e => {
@@ -2444,12 +2476,12 @@ function Sp() {
       let o = new InstancedMesh(i, a, 150);
       o.instanceMatrix.setUsage(DynamicDrawUsage), o.frustumCulled = !1, o.count = 0, r.near[t] = o, r.onNear && r.onNear(o);
     }).catch(t => console.warn(`[futian] 近景树 ` + e.name + `-near.glb 加载失败，这一种近处继续用插片：`, t && t.message ? t.message : t));
-  });
+  }));
   let a = e => new Promise((t, n) => {
     let r = new Image();
     r.onload = () => t(r), r.onerror = () => n(Error(`图片加载失败 ` + e)), r.src = e;
   });
-  return yp.forEach((e, t) => {
+  flightPainted.then(() => yp.forEach((e, t) => {
     let n = `./models/trees/` + e.name;
     Promise.all([fetch(n + `-card.json`).then(e => e.json()), a(n + `-front.png`), a(n + `-side.png`), a(n + `-top.png`)]).then(([n, i, a, o]) => {
       let s = document.createElement(`canvas`);
@@ -2462,7 +2494,8 @@ function Sp() {
         mat: xp(u)
       }, r.onReady && r.onReady(e.name);
     }).catch(t => console.warn(`[futian] 树 ` + e.name + ` 的插片图加载失败，这一种继续用程序化的树：`, t && t.message ? t.message : t));
-  }), r;
+  }));
+  return r;
 }
 
 function Cp(e, t, n) {
@@ -2550,10 +2583,16 @@ var Op = (e, t) => e * 100003 + t,
       }, this.kit.onNear = e => {
         this.scene.add(e);
       }, this.nearCount = 0, this.nearR = 0, this.tiles = new Map(), this.count = 0;
+      this.segGrid = new Map(); this.SC = 40;
+      this.roadsBy = new Map(); this.greenBy = new Map(); this.hardBy = new Map(); this.plazas = [];
+      this.sea = e.sea || null;
+      this.addDistrict(e, 0);
+    }
+    addDistrict(e, roadOffset) {
       let i = e.roadClasses,
         a = new Set([`pedestrian`, `footway`, `path`, `steps`, `track`, `cycleway`]),
-        o = this.segGrid = new Map(),
-        s = this.SC = 40;
+        o = this.segGrid,
+        s = this.SC;
       for (let t of e.roads) {
         if (a.has(i[t[0]])) continue;
         let e = t[4],
@@ -2586,11 +2625,11 @@ var Op = (e, t) => e * 100003 + t,
           for (let a = 0; a < e.length; a += 2) t = Math.min(t, e[a]), n = Math.max(n, e[a]), r = Math.min(r, e[a + 1]), i = Math.max(i, e[a + 1]);
           return [t, n, r, i];
         };
-      this.roadsBy = new Map(), this.greenBy = new Map(), this.hardBy = new Map(), this.plazas = [], e.roads.forEach((e, t) => {
+      e.roads.forEach((e, t) => {
         let n = i[e[0]];
         if (![`trunk`, `primary`, `secondary`, `tertiary`].includes(n) || e[5]) return;
         let [r, a, o, s] = l(e[4]);
-        c(this.roadsBy, r - 12, a + 12, o - 12, s + 12, t);
+        c(this.roadsBy, r - 12, a + 12, o - 12, s + 12, roadOffset+t);
       }), e.areas.forEach((e, t) => {
         let [n, r] = e,
           i = l(r[0]);
@@ -2607,7 +2646,7 @@ var Op = (e, t) => e * 100003 + t,
           f: r[0],
           bb: i
         }));
-      }), this.sea = e.sea || null;
+      });
     }
     onRoad(e, t) {
       let n = this.segGrid.get(Math.floor(e / this.SC) * 1e5 + Math.floor(t / this.SC));
@@ -5113,9 +5152,12 @@ function mh(e) {
     },
     n = [],
     r = qm(424242),
-    i = ph(e),
+    i = [],
     a = 0;
-  for (let e of i) {
+  function addRoads(city) {
+  const routes = ph(city);
+  i.push(...routes);
+  for (let e of routes) {
     let [t, n] = e.cfg;
     for (let i = 0; i < e.maxLanes; i++) {
       let o = t * (1.12 - 0.09 * i + (r() - 0.5) * 0.06),
@@ -5141,6 +5183,8 @@ function mh(e) {
       }
     }
   }
+  }
+  addRoads(e);
   let o = dh(),
     s = new Group(),
     c = ah.map(e => {
@@ -5210,7 +5254,7 @@ function mh(e) {
       let r = new InstancedMesh(e, t, n);
       return r.instanceMatrix.setUsage(DynamicDrawUsage), r.setColorAt(0, new Color(1, 1, 1)), r.instanceColor.setUsage(DynamicDrawUsage), r.frustumCulled = !1, r.count = 0, r.renderOrder = 6, s.add(r), r;
     };
-  ah.forEach((e, t) => {
+  flightPainted.then(() => ah.forEach((e, t) => {
     if (e.glb) for (let n of [`-lod1`, ``]) m.loadAsync(`./models/cars/` + e.glb + n + `.glb`).then(r => {
       let {
           geo: i,
@@ -5219,12 +5263,31 @@ function mh(e) {
         o = v(i, a, n ? oh : sh);
       o.name = `car-` + e.glb + (n || `-hi`), n ? d[t] = o : h[t] = o, A.glb = (A.glb || 0) + 1;
     }).catch(t => console.warn(`[futian] 车模 ` + e.glb + n + `.glb 加载失败，继续用方块车：`, t && t.message ? t.message : t));
-  });
+  }));
   let y = ah.reduce((e, t) => e + t.cap, 0),
     b = new PlaneGeometry(1, 1);
   b.rotateX(-Math.PI / 2);
   let x = new InstancedMesh(b, fh(), y);
   x.instanceMatrix.setUsage(DynamicDrawUsage), x.frustumCulled = !1, x.count = 0, x.renderOrder = 5.5, s.add(x);
+  // Distant cars keep their body, windows and colour. Wheel geometry is subpixel here.
+  const distantCars = ah.map(type => {
+    const body = new Jm();
+    const paint = type.glb === 'taxi' ? [0.1, 0.36, 0.78] : eh;
+    body.box(0, type.hgt * .34, 0, type.wid, type.hgt * .55, type.len, paint, type.glb === 'taxi' ? 0 : 1);
+    body.box(0, type.hgt * .74, -type.len * .05, type.wid * .92, type.hgt * .33, type.len * .65, Ym);
+    return v(body.build(), o, type.cap);
+  });
+  const distantCounts = new Uint32Array(ah.length);
+  function uploadInstances(mesh, count) {
+    mesh.count = count;
+    if (!count) return;
+    for (const attribute of [mesh.instanceMatrix, mesh.instanceColor]) {
+      if (!attribute) continue;
+      attribute.clearUpdateRanges();
+      attribute.addUpdateRange(0, count * attribute.itemSize);
+      attribute.needsUpdate = true;
+    }
+  }
   let S = _d().uSunDir.value,
     C = Math.hypot(S.x, S.z) / S.y,
     w = -S.x / Math.hypot(S.x, S.z),
@@ -5239,8 +5302,11 @@ function mh(e) {
       visible: 0,
       km: i.reduce((e, t) => e + t.len, 0) / 1e3
     };
-  function j(e, r) {
-    O += e, n.length = 0, k.fill(0), f.fill(0), p.fill(0), g.fill(0);
+  function j(e, r, camera) {
+    O += e, n.length = 0, k.fill(0), f.fill(0), p.fill(0), g.fill(0), distantCounts.fill(0);
+    const view = camera.matrixWorldInverse.elements;
+    const rHeight = r.y;
+    const tanX = 1 / camera.projectionMatrix.elements[0], tanY = 1 / camera.projectionMatrix.elements[5];
     let a = 0,
       o = r.x,
       s = r.z,
@@ -5317,16 +5383,28 @@ function mh(e) {
             label: R.glb === `bus` ? `公交车` : R.glb === `truck` ? `货车` : R.glb === `taxi` ? `出租车` : `车`
           });
         }
-        u[j.type].setMatrixAt(z, E), k[j.type] = z + 1;
+        // Keep a margin for headlights and shadows as a vehicle enters the view.
+        const dy = ue - rHeight, depth = -(view[2]*re + view[6]*dy + view[10]*L);
+        if (depth < -35 || Math.abs(view[0]*re + view[4]*dy + view[8]*L) > Math.max(0,depth)*tanX+35 ||
+            Math.abs(view[1]*re + view[5]*dy + view[9]*L) > Math.max(0,depth)*tanY+35) continue;
+        const distanceSquared = ie + dy*dy;
+        if (distanceSquared > l) continue;
+        if (u[j.type].visible) u[j.type].setMatrixAt(z, E);
+        k[j.type] = z + 1;
         let de = d[j.type],
           fe = h[j.type],
           pe = R.tint;
-        if (fe && ie < 4900 && g[j.type] < sh) {
+        if (fe && distanceSquared < 4900 && g[j.type] < sh) {
           let e = g[j.type]++;
           fe.setMatrixAt(e, E), D.setRGB(1 + (j.paint[0] - 1) * pe, 1 + (j.paint[1] - 1) * pe, 1 + (j.paint[2] - 1) * pe, SRGBColorSpace), fe.setColorAt(e, D);
-        } else if (de && ie < 57600 && f[j.type] < oh) {
+        } else if (de && distanceSquared < 57600 && f[j.type] < oh) {
           let e = f[j.type]++;
           de.setMatrixAt(e, E), D.setRGB(1 + (j.paint[0] - 1) * pe, 1 + (j.paint[1] - 1) * pe, 1 + (j.paint[2] - 1) * pe, SRGBColorSpace), de.setColorAt(e, D);
+        } else if (distanceSquared > 122500) {
+          const far = distantCars[j.type], index = distantCounts[j.type]++;
+          far.setMatrixAt(index, E);
+          D.setRGB(j.paint[0], j.paint[1], j.paint[2]);
+          far.setColorAt(index, D);
         } else {
           let e = p[j.type]++;
           ae.setMatrixAt(e, E), D.setRGB(j.paint[0], j.paint[1], j.paint[2]), ae.setColorAt(e, D);
@@ -5340,19 +5418,23 @@ function mh(e) {
       }
     }
     let m = 0;
-    u.forEach((e, t) => {
-      e.count = k[t], e.instanceMatrix.needsUpdate = !0;
-    }), c.forEach((e, t) => {
-      e.count = p[t], m += k[t], e.instanceMatrix.needsUpdate = !0, e.instanceColor && (e.instanceColor.needsUpdate = !0);
-    }), d.forEach((e, t) => {
-      e && (e.count = f[t], e.instanceMatrix.needsUpdate = !0, e.instanceColor.needsUpdate = !0);
-    }), h.forEach((e, t) => {
-      e && (e.count = g[t], e.instanceMatrix.needsUpdate = !0, e.instanceColor.needsUpdate = !0);
-    }), A.near = f.reduce((e, t) => e + t, 0), A.hi = g.reduce((e, t) => e + t, 0), x.count = a, x.instanceMatrix.needsUpdate = !0, A.visible = m;
+    for (let type = 0; type < ah.length; type++) {
+      uploadInstances(u[type], u[type].visible ? k[type] : 0);
+      uploadInstances(c[type], p[type]);
+      uploadInstances(distantCars[type], distantCounts[type]);
+      if (d[type]) uploadInstances(d[type], f[type]);
+      if (h[type]) uploadInstances(h[type], g[type]);
+      m += k[type];
+    }
+    A.near = f.reduce((e, t) => e + t, 0);
+    A.hi = g.reduce((e, t) => e + t, 0);
+    uploadInstances(x, a);
+    A.visible = m;
   }
   return {
     group: s,
     update: j,
+    addRoads(city) { addRoads(city); A.routes=i.length; A.cars=a; },
     stats: A,
     probe: t,
     hits: n
@@ -8192,7 +8274,9 @@ var Cg = 24,
       };
     }
     update(e) {
-      let t = Math.min(3400, 2100 + Math.max(0, e.y) * 1),
+      if (!this.fast && !this.pendingTiles && this.lastCheck && this.lastCheck.distanceToSquared(e) < 20 * 20) return 0;
+      (this.lastCheck ||= new Vector3()).copy(e);
+      let t = Math.min(3000, 1850 + Math.max(0, e.y)),
         n = null,
         r = 1 / 0,
         i = 0;
@@ -8219,6 +8303,7 @@ var Cg = 24,
           }
         }
       }
+      this.pendingTiles = i;
       return a && this.onChange(), i;
     }
   },
@@ -9292,7 +9377,7 @@ function Zg() {
   };
 }
 
-var Qg = e => e.toLowerCase().replace(/[\s·・,，.。()（）\-]/g, ``),
+var Qg = e => e.normalize('NFKC').toLowerCase().replace(/[\s·・,，.。()（）\-]/g, ``),
   $g = e => e.replace(/大厦|大楼|中心|广场|设计|科技|研发|总部|国际|深圳|中国/g, ``),
   e_ = (e, t = 0) => t < -2900 ? e < -9e3 ? t < -4800 || e < -14500 ? `宝安` : `南山` : e < 6500 ? t < -6500 ? `龙华` : e < -6466 ? `南山` : e > 4300 ? `罗湖` : `福田` : t < -9e3 ? `龙岗` : e > 13500 ? `盐田` : `龙岗` : e < -14500 ? `宝安` : e > 13500 ? `盐田` : e > 8500 ? `罗湖` : e < -6466 ? `南山` : e > 4300 ? `罗湖` : `福田`;
 
@@ -9399,7 +9484,9 @@ var a_ = class {
         getPos: i,
         hooks: a
       }), this.open = !1, this.results = [], this.sel = 0, this.target = null, this.arrived = !1, this.beacon = i_(), t.add(this.beacon), r.input.addEventListener(`input`, () => this.refresh()), r.input.addEventListener(`keydown`, e => {
-        e.stopPropagation(), e.key === `Escape` ? (this.hide(), e.preventDefault()) : e.key === `Enter` ? (this.results[this.sel] && this.choose(this.results[this.sel].it), e.preventDefault()) : e.key === `ArrowDown` ? (this.sel = Math.min(this.results.length - 1, this.sel + 1), this.render(), e.preventDefault()) : e.key === `ArrowUp` && (this.sel = Math.max(0, this.sel - 1), this.render(), e.preventDefault());
+        e.stopPropagation();
+        if (e.isComposing || e.keyCode === 229) return;
+        e.key === `Escape` ? (this.hide(), e.preventDefault()) : e.key === `Enter` ? (this.results[this.sel] && this.choose(this.results[this.sel].it), e.preventDefault()) : e.key === `ArrowDown` ? (this.sel = Math.min(this.results.length - 1, this.sel + 1), this.render(), e.preventDefault()) : e.key === `ArrowUp` && (this.sel = Math.max(0, this.sel - 1), this.render(), e.preventDefault());
       }), r.input.addEventListener(`keyup`, e => e.stopPropagation()), r.clear.addEventListener(`click`, () => {
         this.clear(), this.hide();
       }), this._v = new Vector3();
@@ -9510,6 +9597,10 @@ var l_ = class {
       r = 130 * 1.25 ** Math.round(Math.log(r / 130) / Math.log(1.25));
       let i = Math.min(3600, r * 4.2),
         a = [r, i];
+      // Buildings and trees stream in across many frames. Batch their shadow changes
+      // while still refreshing a cascade immediately when its camera moves.
+      const now = performance.now();
+      const redrawCity = this.dirty && (!this.lastCityUpdate || now - this.lastCityUpdate >= 300);
       for (let n of this.cascades) {
         let r = a[n.i],
           i = this._f.copy(e.position);
@@ -9525,7 +9616,7 @@ var l_ = class {
           c = Math.round(i.dot(this.up) / o) * o,
           l = n.i === 0 ? Math.round(i.dot(fd) / 200) * 200 : 0,
           u = `${r.toFixed(1)}|${s.toFixed(1)}|${c.toFixed(1)}|${l}`;
-        if (u === n.key && !this.dirty) continue;
+        if (u === n.key && !redrawCity) continue;
         n.key = u;
         let d = r + o * 0.75,
           f = new Vector3().addScaledVector(this.right, s).addScaledVector(this.up, c).addScaledVector(fd, l),
@@ -9534,7 +9625,10 @@ var l_ = class {
         let m = 2 * d / o_;
         n.i === 0 ? gd.uShadowInfo.value.x = m : gd.uShadowInfo.value.y = m;
       }
-      this.dirty = !1;
+      if (redrawCity) {
+        this.dirty = false;
+        this.lastCityUpdate = now;
+      }
     }
     _render(e) {
       let {
@@ -10817,10 +10911,8 @@ function L_(e) {
       i.has(t) || i.set(t, []), i.get(t).push([r, e / 2]);
     }
   });
-  let o = [],
-    s = [],
-    c = [],
-    l = 0;
+  const tiles = new Map();
+  let l = 0;
   for (let n of i.values()) {
     if (new Set(n.map(e => e[0])).size < 2) continue;
     let i = [];
@@ -10855,15 +10947,17 @@ function L_(e) {
         m = e.r[1] / 2 - 0.4,
         h = -d,
         g = u,
-        _ = $(f, p) + 0.16,
-        v = o.length / 3;
+        _ = $(f, p) + 0.16;
+      const key = Math.floor(f / 750) + ',' + Math.floor(p / 750);
+      let tile = tiles.get(key);
+      if (!tile) tiles.set(key, tile = {positions: [], uvs: [], indices: []});
+      const {positions: o, uvs: s, indices: c} = tile;
+      const v = o.length / 3;
       for (let [e, t] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) o.push(f + h * m * e + u * 2 * t, _, p + g * m * e + d * 2 * t), s.push(m * e, 2 * t);
-      c.push(v, v + 2, v + 1, v, v + 3, v + 2, v, v + 1, v + 2, v, v + 2, v + 3), l++;
+      c.push(v, v + 1, v + 2, v, v + 2, v + 3), l++;
     }
   }
-  let u = new BufferGeometry();
-  u.setAttribute(`position`, new Float32BufferAttribute(o, 3)), u.setAttribute(`uv`, new Float32BufferAttribute(s, 2)), u.setIndex(c), u.computeBoundingSphere();
-  let d = new Mesh(u, new ShaderMaterial({
+  const material = new ShaderMaterial({
     uniforms: _d(),
     depthWrite: !1,
     polygonOffset: !0,
@@ -10885,8 +10979,26 @@ function L_(e) {
         gShadow = sunShadow(vWorld, n);
         gl_FragColor = vec4(atmo(lightIt(vec3(0.93,0.93,0.91) * worn, n), vWorld), 1.0);
       }`
-  }));
-  return d.renderOrder = 4, d.userData.count = l, d;
+  });
+  const group = new Group();
+  for (const {positions, uvs, indices} of tiles.values()) {
+    const geometry = new BufferGeometry();
+    geometry.setAttribute('position', new Float32BufferAttribute(positions, 3));
+    geometry.setAttribute('uv', new Float32BufferAttribute(uvs, 2));
+    geometry.setIndex(indices);
+    geometry.computeBoundingSphere();
+    const mesh = new Mesh(geometry, material);
+    mesh.renderOrder = 4;
+    group.add(mesh);
+  }
+  group.userData.count = l;
+  group.userData.updateDetail = position => {
+    for (const mesh of group.children) {
+      const bounds = mesh.geometry.boundingSphere;
+      mesh.visible = bounds.center.distanceToSquared(position) < (1000 + bounds.radius) ** 2;
+    }
+  };
+  return freezeCityTransforms(group);
 }
 
 var R_ = e => document.getElementById(e),
@@ -10895,16 +11007,34 @@ var R_ = e => document.getElementById(e),
   },
   B_ = () => new Promise(e => requestAnimationFrame(() => e()));
 
-import {cityDownload} from './city-data.js';
+import {cityDownload, streamCity} from './city-data.js?v=20261203';
+
+const flightPainted = new Promise(resolve => window.addEventListener('fuyao-ready', () => requestAnimationFrame(() => requestAnimationFrame(resolve)), {once:true}));
 
 async function V_() {
   let e = new WebGLRenderer({
     antialias: !0,
     powerPreference: `high-performance`
   });
-  const maxPixelRatio = window.matchMedia('(pointer: coarse)').matches ? 1 : 1.5;
-  e.setPixelRatio(Math.min(window.devicePixelRatio, maxPixelRatio)), e.setSize(window.innerWidth, window.innerHeight), R_(`app`).appendChild(e.domElement);
+  const maxPixelRatio = Math.min(window.devicePixelRatio, window.matchMedia('(pointer: coarse)').matches ? 1 : 1.5);
+  e.setPixelRatio(maxPixelRatio), e.setSize(window.innerWidth, window.innerHeight), R_(`app`).appendChild(e.domElement);
+  let qualityFrames = 0, qualitySeconds = 0;
+  function adaptResolution(elapsed) {
+    if (document.hidden || elapsed <= 0 || elapsed > .3) return;
+    qualityFrames++;
+    qualitySeconds += elapsed;
+    if (qualityFrames < 24 || qualitySeconds < 1.25) return;
+    const average = qualitySeconds / qualityFrames;
+    const ratio = e.getPixelRatio();
+    let next = ratio;
+    if (average > .041) next = Math.max(Math.min(.72, maxPixelRatio), ratio - .16);
+    else if (average < .021) next = Math.min(maxPixelRatio, ratio + .08);
+    if (Math.abs(next - ratio) > .005) e.setPixelRatio(next);
+    qualityFrames = 0;
+    qualitySeconds = 0;
+  }
   let t = new Scene();
+  t.matrixAutoUpdate = false;
   t.background = new Color(md);
   let n = new PerspectiveCamera(65, window.innerWidth / window.innerHeight, 1, 4e4);
   z_(0.05, `读取 OSM 城市数据…`);
@@ -11038,11 +11168,11 @@ async function V_() {
     I = new Scene();
   I.add(Ld()), t.environment = te.fromScene(I, 0, 1, 5e4).texture, t.environmentIntensity = 0.55, z_(0.9, `准备飞剑…`);
   let re = new $p(_.colliders);
-  loadLandmarks(t, r, (model, colliders) => {
+  flightPainted.then(() => loadLandmarks(t, r, (model, colliders) => {
     re.addColliders(colliders);
     c_(model);
     a.markDirty();
-  }, j).catch(error => console.warn('地标细节加载失败。', error));
+  }, j)).catch(error => console.warn('地标细节加载失败。', error));
   c_(_.group), c_(v.group), c_(A.mesh), c_(w);
   for (let e of F) c_(e);
   ee && c_(ee.mesh), P && c_(P.mesh);
@@ -11102,7 +11232,7 @@ async function V_() {
     if (event.code === 'KeyH') ve(document.body.classList.contains('nohud'));
     if (event.code === 'KeyT' || event.code === 'KeyL') ge(!fe);
   });
-  R_('clickhint').textContent = matchMedia('(pointer: coarse)').matches ? '拖动画面转向' : '点击画面控制视线';
+  R_('clickhint').textContent = matchMedia('(pointer: coarse)').matches ? '按住前进，拖动画面转向' : '按 W 前进，拖动画面转向';
   L.onFirstInput = () => { R_('clickhint').style.display = 'none'; };
   document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement) L.begin(); });
   let ye = /^[0-9A-Za-z一二三四五六七八九十东西南北中\-]{0,4}(座|栋|塔|号楼|单元|期)[0-9A-Za-z一二三四五六七八九十东西南北单元座栋]*$/,
@@ -11147,6 +11277,11 @@ async function V_() {
     pri: 7
   });
   let Ce = (e, t) => [(t - r.origin.lon) * 6378137 * Math.PI / 180 * Math.cos(r.origin.lat * Math.PI / 180), -(e - r.origin.lat) * 6378137 * Math.PI / 180];
+  for (const place of futianPlaces) {
+    const [x, z] = Ce(place.lat, place.lon);
+    xe.push({ name: place.name, aliases: place.aliases, x, z,
+      h: $(x, z) + (place.height || 0), pri: 8 });
+  }
   for (let [e, t, n, i] of [[`宝安中心区`, 22.5553, 113.884, [`宝安中心`, `宝安`, `宝安区`, `宝中`]], [`深圳宝安国际机场`, 22.6393, 113.8107, [`机场`, `宝安机场`, `深圳机场`]], [`前海`, 22.533, 113.899, [`前海自贸区`, `前海湾`]], [`龙岗中心城（龙城广场）`, 22.72, 114.247, [`龙岗`, `龙岗区`, `龙岗中心城`, `龙城广场`, `龙城`]], [`大运中心`, 22.696, 114.215, [`大运`, `大运新城`, `龙岗大运`]], [`龙华（壹方天地）`, 22.65, 114.0235, [`龙华`, `龙华区`, `壹方天地`, `壹方城`]], [`深圳北站`, 22.6097, 114.029, [`北站`, `高铁北站`]], [`坂田（华为基地）`, 22.656, 114.057, [`坂田`, `华为`, `华为基地`]], [`布吉`, 22.603, 114.118, [`布吉街道`, `龙岗布吉`]], [`盐田区政府`, 22.557, 114.236, [`盐田`, `盐田区`, `沙头角`]], [`盐田港`, 22.575, 114.27, [`盐田港区`]], [`梧桐山`, 22.582, 114.214, [`梧桐山风景区`, `梧桐`]], [`西丽`, 22.583, 113.954, [`西丽街道`, `留仙洞`]], [`蛇口`, 22.486, 113.915, [`蛇口港`, `海上世界`]]]) {
     let [a, o] = Ce(t, n);
     a > r.bounds.x0 && a < r.bounds.x1 && o > r.bounds.z0 && o < r.bounds.z1 && xe.push({
@@ -11178,6 +11313,7 @@ async function V_() {
       h: $(n, r) + e[1]
     });
   }
+  for (const [name,x,z,height] of r.namedBuildings) if (!ye.test(name)) xe.push({name,x,z,h:$(x,z)+height});
   let we = new a_(t_(xe), t, n, {
       box: R_(`search`),
       input: R_(`searchin`),
@@ -11330,6 +11466,60 @@ async function V_() {
     search: we,
     logos: y
   };
+  const resident = [];
+  async function installDistrict(data, area) {
+    data.roadClasses = r.roadClasses;
+    const towers = new Eg(data);
+    const blocks = Wd(data, towers.skip);
+    await B_();
+    const towersFar = Wd(data, null, {only:new Set(towers.keyOf.keys()),keyOf:towers.keyOf});
+    const signs = Rg(data,towers);
+    const roof = F_(blocks.details.roofs);
+    const village = P_(blocks.details.village.filter(b => b.cx > -1900 && b.cx < 2100 && b.cz > -2150 && b.cz < 2050));
+    await B_();
+    const streets = qd(data), crossings = L_(data), lamps = I_(data);
+    const roadOffset = r.roads.length;
+    for (const key of ['buildings','roads','areas','waterLines','rails']) r[key].push(...data[key]);
+    D.addDistrict(data,roadOffset);
+    S.addRoads(data);
+    for (const colliders of [blocks.colliders,towers.colliders]) { re.addColliders(colliders); b.addColliders(colliders); }
+    c_(blocks.group); c_(towersFar.group); c_(roof);
+    towers.attach(t,towersFar,()=>a.markDirty());
+    t.add(blocks.group, roof, village, signs.group, streets, crossings, lamps);
+    for (const item of [streets,lamps]) item.traverse(obj=>{ if (obj.userData.cast) c_(obj); });
+    streets.userData.updateDetail(n.position);
+    crossings.userData.updateDetail?.(n.position);
+    resident.push({towers,blocks:blocks.group,roof,streets,crossings,lamps,towersFar:towersFar.group});
+    if (signs.list.length) { xe.push(...signs.list.map(place=>({...place,pri:6}))); we.index=t_(xe); }
+    // Replace cached ground/tree/minimap detail made while this district was still in transit.
+    const within=(i,j,width)=> (i+1)*width >= area.x-600 && i*width<=area.x+r.regions.size+600 && (j+1)*width>=area.z-600 && j*width<=area.z+r.regions.size+600;
+    for (const [key,tile] of c.tiles) if(within(tile.i,tile.j,Qd)){
+      if(tile.mesh){c.group.remove(tile.mesh);tile.tex.dispose();tile.mesh.material.dispose();}
+      c.tiles.delete(key);
+    }
+    for(const [key,tile] of D.tiles) if(within(tile.i,tile.j,wp)){
+      if(tile.tile){D.scene.remove(tile.tile.group);tile.tile.dispose();D.count-=tile.tile.count;}
+      D.tiles.delete(key);
+    }
+    Oe.clear(); a.markDirty();
+  }
+  const streaming = streamCity(r.regions,()=>L.pos,installDistrict);
+  window.__futian.regions = streaming;
+  const move = L.moveFly.bind(L);
+  let waitingFor;
+  L.moveFly = function(delta) {
+    const x = L.pos.x+delta.x, z = L.pos.z+delta.z;
+    const hint = R_('clickhint');
+    if(!streaming.passable(x,z)){
+      streaming.prioritise(x,z); waitingFor={x,z};
+      if (hint.textContent !== '前方街区正在载入…') hint.textContent='前方街区正在载入…';
+      hint.style.display='block';
+      delta.x=delta.z=0; L.vel.x=L.vel.z=0;
+    } else if(waitingFor && (streaming.passable(waitingFor.x,waitingFor.z) || Math.abs(delta.x)+Math.abs(delta.z)>0.05)){
+      hint.style.display='none'; waitingFor=undefined;
+    }
+    move(delta);
+  };
   const firstTarget = xe.find(place => place.name === '平安金融中心' && place.pri === 8);
   if (firstTarget) we.choose(firstTarget);
   window.fuyaoFlight = {
@@ -11343,6 +11533,7 @@ async function V_() {
   function He() {
     Pe.update();
     const elapsed = Pe.getDelta();
+    adaptResolution(elapsed);
     const flightStep = Math.min(elapsed, 0.15);
     let r = Math.min(elapsed, 0.05);
     L.update(flightStep);
@@ -11350,20 +11541,29 @@ async function V_() {
       let e = fe - gd.uNight.value;
       gd.uNight.value = Math.abs(e) < elapsed / 1.5 ? fe : gd.uNight.value + Math.sign(e) * elapsed / 1.5, he();
     }
-    if (de += r, de > 0.3) {
+    if (de += elapsed, de > 0.25) {
       de = 0;
       let e = n.position,
         t = t => n => {
           let r = n.geometry && (n.boundingSphere || n.geometry.boundingSphere);
           r && (n.visible = (r.center.x - e.x) ** 2 + (r.center.z - e.z) ** 2 < (t + r.radius) ** 2);
         };
+      for(const district of resident){
+        district.streets.userData.updateDetail(e); district.crossings.userData.updateDetail?.(e);
+        district.blocks.children.forEach(t(6500)); district.roof.children.forEach(t(2200));
+        district.towersFar.children.forEach(obj=>{ if(!district.towers.detail.has(obj.userData.key)) t(10000)(obj); });
+        district.lamps.traverse(obj=>{if(obj.isInstancedMesh)t(obj.name==='glow'?2600:1800)(obj);});
+      }
+      x.userData.updateDetail(e);
+      E.userData.updateDetail(e);
       T.traverse(e => {
         e.isInstancedMesh && t(e.name === `glow` ? 2600 : 1800)(e);
-      }), w.children.forEach(t(2500)), _.group.children.forEach(t(11e3)), v.group.children.forEach(e => {
-        g.detail.has(e.userData.key) || t(14e3)(e);
+      }), w.children.forEach(t(2200)), _.group.children.forEach(t(6500)), v.group.children.forEach(e => {
+        g.detail.has(e.userData.key) || t(10e3)(e);
       });
     }
-    if (we.update(), S.update(r, n.position), D.update(n.position), g.update(n.position), c.update(n.position), a.update(n), e.render(t, n), Fe++, Ie += elapsed, Le += elapsed, Le > 0.1) {
+    for(const district of resident) district.towers.update(n.position);
+    if (we.update(), S.update(r, n.position, n), D.update(n.position), g.update(n.position), c.update(n.position), a.update(n), e.render(t, n), Fe++, Ie += elapsed, Le += elapsed, Le > 0.1) {
       Le = 0, Me(), W();
       let e = ze - L.pos.z / (Re * Math.PI / 180),
         t = Be + L.pos.x / (Re * Math.PI / 180 * Math.cos(ze * Math.PI / 180)),
@@ -11377,4 +11577,5 @@ async function V_() {
 
 V_().catch(e => {
   console.error(e), R_(`loadmsg`).textContent = `加载失败：` + e.message;
+  R_('load-retry').hidden = false;
 });
