@@ -3871,6 +3871,10 @@ function Qp(e) {
 var $p = class {
     constructor(e, t = 40) {
       this.cell = t, this.map = new Map();
+      this.addColliders(e);
+    }
+    addColliders(e) {
+      const t = this.cell;
       for (let n of e) {
         let e = Math.floor(n.minX / t),
           r = Math.floor(n.maxX / t),
@@ -10446,14 +10450,12 @@ var S_ = 1.7,
     }
   };
 
-async function D_(e, t, n, r = new Set()) {
+async function loadLandmarks(e, t, onModel, r) {
   let i = new GLTFLoader();
   i.setMeshoptDecoder(T_);
-  let a = (t.landmarkModels || []).filter(e => !r.has(e.id)),
-    o = [],
-    s = [],
-    c = 0;
-  return await Promise.all(a.map(async t => {
+  let a = (t.landmarkModels || []).filter(e => !r.has(e.id));
+  await Promise.all(a.map(async t => {
+    const colliders = [];
     let r = E_[t.id] || {},
       l = r.h || t.h,
       u;
@@ -10495,14 +10497,14 @@ async function D_(e, t, n, r = new Set()) {
       e.renderOrder = 5;
       let t = e.material;
       r.tint && t.color && t.color.setRGB(...r.tint), r.metal != null && `metalness` in t && (t.metalness = Math.min(t.metalness ?? 1, r.metal)), r.rough != null && `roughness` in t && (t.roughness = Math.max(t.roughness ?? 0, r.rough)), `envMapIntensity` in t && (t.envMapIntensity = 1), t.isMeshStandardMaterial && Md(t);
-    }), e.add(C), s.push(C);
+    }), e.add(C);
     for (let [e, n, i, a] of r.colliders || [[0.9, 0.9, 0, 1]]) {
       let r = t.L * e / 2,
         s = t.W * n / 2,
         c = [[-r, -s], [r, -s], [r, s], [-r, s]].map(([e, n]) => new Vector2(t.x + T * e - E * n, t.z + E * e + T * n)),
         u = c.map(e => e.x),
         d = c.map(e => e.y);
-      o.push({
+      colliders.push({
         rings: [c],
         minX: Math.min(...u),
         maxX: Math.max(...u),
@@ -10514,11 +10516,8 @@ async function D_(e, t, n, r = new Set()) {
         h: l
       });
     }
-    c++, n && n(c / a.length);
-  })), {
-    colliders: o,
-    objects: s
-  };
+    onModel(C, colliders);
+  }));
 }
 
 function O_(e, t) {
@@ -10896,23 +10895,7 @@ var R_ = e => document.getElementById(e),
   },
   B_ = () => new Promise(e => requestAnimationFrame(() => e()));
 
-async function readCityData() {
-  const url = document.getElementById("city-data").href;
-  if (url.endsWith(".gz")) {
-    try {
-      const response = await fetch(url);
-      if (response.ok && response.body) {
-        const decoded = response.body.pipeThrough(new DecompressionStream("gzip"));
-        return await new Response(decoded).json();
-      }
-    } catch (error) {
-      console.warn("压缩地图未能读取，重试原始文件。", error);
-    }
-  }
-  const response = await fetch("./city.json");
-  if (!response.ok) throw new Error("城市数据请求失败（" + response.status + "）");
-  return response.json();
-}
+import {cityDownload} from './city-data.js';
 
 async function V_() {
   let e = new WebGLRenderer({
@@ -10925,7 +10908,7 @@ async function V_() {
   t.background = new Color(md);
   let n = new PerspectiveCamera(65, window.innerWidth / window.innerHeight, 1, 4e4);
   z_(0.05, `读取 OSM 城市数据…`);
-  let r = await readCityData();
+  let r = await cityDownload;
   od(r.peak), await B_(), z_(0.08, `烘焙天空和云…`), await B_(), Id(e);
   try {
     await document.fonts.ready;
@@ -11053,14 +11036,16 @@ async function V_() {
   t.add(x_(r));
   let te = new PMREMGenerator(e),
     I = new Scene();
-  I.add(Ld()), t.environment = te.fromScene(I, 0, 1, 5e4).texture, t.environmentIntensity = 0.55, z_(0.9, `加载地标模型…`);
-  let ne = await D_(t, r, e => z_(0.9 + 0.09 * e), j);
-  _.colliders.push(...ne.colliders);
+  I.add(Ld()), t.environment = te.fromScene(I, 0, 1, 5e4).texture, t.environmentIntensity = 0.55, z_(0.9, `准备飞剑…`);
   let re = new $p(_.colliders);
+  loadLandmarks(t, r, (model, colliders) => {
+    re.addColliders(colliders);
+    c_(model);
+    a.markDirty();
+  }, j).catch(error => console.warn('地标细节加载失败。', error));
   c_(_.group), c_(v.group), c_(A.mesh), c_(w);
   for (let e of F) c_(e);
   ee && c_(ee.mesh), P && c_(P.mesh);
-  for (let e of ne.objects) c_(e);
   for (let e of [x, T]) e.traverse(e => {
     e.userData.cast && c_(e);
   });

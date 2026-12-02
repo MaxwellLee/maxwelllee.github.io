@@ -22,12 +22,15 @@ site/
     ├── index.html
     ├── src/              # Three.js 渲染、城市与御剑操控
     ├── models/           # 飞剑、楼宇、树木与车辆
-    └── city.json[.gz]    # 深圳道路和楼宇数据，压缩版与原始版内容相同
+    ├── data/             # 并行下载的无损压缩地图
+    └── city.json         # 完整深圳道路和楼宇数据
 ```
 
 ## 本地预览
 
 主站「飞行 → 御剑飞行」在页内加载深圳场景，也可直接访问 `/fly/`。从会展中心附近起飞，WASD 移动，空格和 Ctrl 升降，V 切换视角，E 突进，T 切换昼夜，F 寻找地标。触屏按住按钮移动，在画面上拖动转向。
+
+修改 `fly/city.json` 后，执行 `node tools/pack-flight-city.mjs` 重新生成地图分块。可操控后，近景地标按下载进度加入场景。
 
 城市场景来自 Kin 的 [GTA Shenzhen v0.5.0](https://gtashenzhen.com/) 和 [bear20252026 的学习研究用重建工程](https://github.com/bear20252026/gtashenzhen#来源与版权)。原站三维模型与代码版权归原作者。城市道路和建筑轮廓来自 [© OpenStreetMap contributors，ODbL](https://www.openstreetmap.org/copyright)。扶摇计划添加了自制飞剑模型、御剑操控和站内嵌入。Three.js 的 MIT 许可证见 [THREE-LICENSE.txt](fly/src/THREE-LICENSE.txt)。
 

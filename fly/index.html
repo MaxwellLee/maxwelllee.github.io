@@ -6,15 +6,10 @@
   <meta name="theme-color" content="#101f26">
   <link rel="icon" href="data:,">
   <title>御剑深圳 · 扶摇计划</title>
-  <script>
-    const cityData = document.createElement("link");
-    cityData.id = "city-data";
-    cityData.rel = "preload";
-    cityData.as = "fetch";
-    cityData.crossOrigin = "anonymous";
-    cityData.href = "DecompressionStream" in window ? "./city.json.gz" : "./city.json";
-    document.head.append(cityData);
-  </script>
+  <link rel="modulepreload" href="./src/three.js">
+  <link rel="modulepreload" href="./src/game.js">
+  <link rel="preload" href="./models/fuyao.glb" as="fetch" crossorigin>
+  <script type="module" src="./src/city-data.js"></script>
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./flight.css">
   <script type="module" src="./src/main.js"></script>
