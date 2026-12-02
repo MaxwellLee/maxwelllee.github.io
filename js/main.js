@@ -20,7 +20,7 @@
     { zh: "造物", en: "Build", desc: "模拟器练手、第一年路线图、装机与供应链", href: "#build" },
     { zh: "观业", en: "Industry", desc: "11 家公司图鉴、6 个失败案例、9 位大佬", href: "#industry" },
     { zh: "飞行", en: "Fly", desc: "展会日历、体验飞行、御剑飞行 3D", href: "#fly" },
-    { zh: "御剑", en: "Fly 3D", desc: "Cesium 3D 飞行游戏 · 深圳上空", href: "fly/index.html", blank: true }
+    { zh: "御剑", en: "Fly 3D", desc: "从会展中心起飞，御剑穿行深圳", href: "#fly-sword" }
   ];
   $("#home-cards").innerHTML = homeCards.map((c) => `
     <a class="home-card" href="${c.href}" ${c.blank ? 'target="_blank" rel="noopener"' : ""}>
@@ -28,7 +28,7 @@
     </a>`).join("");
 
   /* ================= 学理 · 技术路线 ================= */
-  $("#routes-verdict").innerHTML = `<strong>核心论点</strong> ｜ ${esc(L.routesVerdict)}`;
+  $("#routes-verdict").innerHTML = `${esc(L.routesVerdict)}`;
   $("#route-grid").innerHTML = L.routes.map((r) => `
     <article class="route-card reveal">
       <h3>${esc(r.name)}</h3><span class="en">${esc(r.en)}</span>
@@ -36,17 +36,17 @@
       <p class="principle"><span class="lbl">原理</span><br>${esc(r.principle)}</p>
       <p class="lbl">优势</p><ul>${r.pros.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
       <p class="lbl">局限</p><ul>${r.cons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-      <p class="scenes"><span class="lbl">适用场景</span><br>${esc(r.scenes)}</p>
+      <p class="scenes"><span class="lbl">适用场景</span><br>${esc(r.scenes)}${r.source ? " " + extLink(r.source, r.sourceLabel) : ""}</p>
     </article>`).join("");
 
   /* 能量密度图（动画宽度在 reveal 时填充） */
   const maxE = Math.max(...L.energyDensity.map((e) => e.value));
   $("#energy-chart").innerHTML = L.energyDensity.map((e) => `
-    <div class="energy-row ${e.value > 5000 ? "muted" : ""}">
+    <div class="energy-row">
       <span class="name">${esc(e.name)}</span>
-      <div class="energy-bar" data-w="${Math.max((e.value / maxE) * 100, 1.5)}"></div>
+      <div class="energy-bar" data-w="${(e.value / maxE) * 100}"></div>
       <span class="val">${e.value.toLocaleString()}</span>
-      <span class="note-line">${esc(e.note)}</span>
+      <span class="note-line">${esc(e.note)} ${extLink(e.source, e.sourceLabel)}</span>
     </div>`).join("");
 
   /* ================= 学理 · 学习资源 ================= */
@@ -89,7 +89,9 @@
   $("#references").innerHTML = L.references.map((r) => `<li>${esc(r)}</li>`).join("");
   $("#community").innerHTML = L.community.map((c) =>
     simpleCard(c.name, "社区", c.note, c.url ? extLink(c.url, "前往") : null)).join("");
-  $("#competitions").innerHTML = L.competitions.map((c) => `<li>${esc(c)}</li>`).join("");
+  $("#competitions").innerHTML = L.competitions.map((c) => typeof c === "string"
+    ? `<li>${esc(c)}</li>`
+    : `<li>${extLink(c.url, c.name)} · ${esc(c.note)}</li>`).join("");
 
   /* ================= 学理 · 政策法规 ================= */
   $("#policy-timeline").innerHTML = L.policy.map((p) => `
@@ -141,7 +143,7 @@
     <div class="craft-steps">
       ${B.fpvGuide.steps.map((s, i) => `<div class="craft-step"><b>${i + 1}. ${esc(s.name)}</b><p>${esc(s.detail)}</p></div>`).join("")}
     </div>
-    ${extLink(B.fpvGuide.bilibili, "B 站：穿越机装机教程 ↗")}`;
+    ${extLink(B.fpvGuide.source || B.fpvGuide.bilibili, B.fpvGuide.sourceLabel || "视频教程")}`;
   $("#supply-chain").innerHTML = B.supplyChain.map((s) =>
     simpleCard(s.name, s.kind, s.note, s.url ? extLink(s.url, "官网") : null)).join("");
   $("#firmware").innerHTML = B.firmware.map((f) =>
@@ -174,7 +176,8 @@
         </div>
         <p class="feat"><b>特点 ｜</b>${esc(c.features)}</p>
         <p class="limit"><b>局限 ｜</b>${esc(c.limits)}</p>
-        <span class="company-link">${extLink(c.link, "官网 ↗")}</span>
+        <span class="company-link">${extLink(c.link, "机型资料")}
+          ${c.news ? " · " + extLink(c.news, "厂商公告") : ""}</span>
       </div>
     </article>`).join("");
 
@@ -189,7 +192,7 @@
         <p class="sub">${esc(f.country)} · ${esc(f.years)}</p>
         <p class="row"><b>技术路线</b> ｜ ${esc(f.route)}</p>
         <p class="row"><b>融资</b> ｜ ${esc(f.funding)}</p>
-        <p class="story">${esc(f.story)}</p>
+        <p class="story">${esc(f.story)}${f.source ? " " + extLink(f.source, "公司公告") : ""}</p>
         <p class="lessons-label">教训</p>
         <ul>${f.lessons.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
         ${f.img ? `<p class="failure-credit">图源：${extLink(f.img.source, "Wikimedia Commons")} · ${esc(f.img.license)}</p>` : ""}
@@ -212,15 +215,30 @@
         <h3>${esc(p.name)}</h3>
         <p class="org">${esc(p.org)}</p>
         <p class="bio">${esc(p.bio)}</p>
-        <span class="x-link">${extLink(p.x.url, p.x.url.includes("x.com") ? "X (Twitter) ↗" : "官网 ↗")}</span>
+        <span class="x-link">${extLink(p.x.url, "人物资料")}</span>
         <span class="x-note">${esc(p.x.note)}</span>
       </div>
     </article>`).join("");
 
   /* ================= 飞行 · 展会 / 体验 ================= */
-  $("#events").innerHTML = F.events.map((e) => `
-    <div class="info-card reveal" ${e.hot ? 'style="border-top:4px solid var(--sand)"' : ""}>
-      <span class="meta">${esc(e.date)} · ${esc(e.distance)}</span>
+  const todayInChina = new Intl.DateTimeFormat("sv-SE", {
+    timeZone: "Asia/Shanghai", year: "numeric", month: "2-digit", day: "2-digit"
+  }).format(new Date());
+  const eventDate = (event) => {
+    if (!event.start || !event.end) return event.date || "日期待定";
+    const status = event.end < todayInChina ? "展期已过" : (event.start > todayInChina ? "即将举办" : "展期内");
+    return `${status} · ${event.start} 至 ${event.end}`;
+  };
+  const orderedEvents = [...F.events].sort((a, b) => {
+    if (!a.start || !b.start) return Number(!a.start) - Number(!b.start);
+    const aPast = a.end < todayInChina;
+    const bPast = b.end < todayInChina;
+    if (aPast !== bPast) return aPast ? 1 : -1;
+    return aPast ? b.end.localeCompare(a.end) : a.start.localeCompare(b.start);
+  });
+  $("#events").innerHTML = orderedEvents.map((e) => `
+    <div class="info-card reveal" ${e.end >= todayInChina ? 'style="border-top:4px solid var(--sand)"' : ""}>
+      <span class="meta">${esc(eventDate(e))} · ${esc(e.distance)}</span>
       <h4>${esc(e.name)}</h4>
       <p><b style="color:var(--deep-2)">${esc(e.location)}</b><br>${esc(e.desc)}</p>
       <div class="links">${extLink(e.url, "官网")}</div>
@@ -234,6 +252,13 @@
     </div>`).join("");
 
   /* ================= 交互：子标签 ================= */
+  const flightStage = $("#flight-stage");
+  const fullscreen = $("#flight-fullscreen");
+  const flightWindow = $("#fly-sword .flight-actions a");
+  fullscreen.hidden = !document.fullscreenEnabled;
+  fullscreen.addEventListener("click", () => {
+    flightStage.requestFullscreen().catch(() => flightWindow.focus());
+  });
   document.querySelectorAll(".tabs").forEach((box) => {
     const sec = box.dataset.tabs;
     box.addEventListener("click", (ev) => {
@@ -242,9 +267,32 @@
       box.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t === btn));
       document.querySelectorAll(`[data-panel^="${sec}-"]`).forEach((p) =>
         p.classList.toggle("active", p.dataset.panel === `${sec}-${btn.dataset.tab}`));
+      if (sec === "fly") {
+        if (btn.dataset.tab === "sword") {
+          if (!flightStage.firstElementChild) flightStage.append($("#flight-player").content.cloneNode(true));
+        } else {
+          flightStage.replaceChildren();
+          if (location.hash === "#fly-sword") history.replaceState(null, "", "#fly-" + btn.dataset.tab);
+        }
+      }
       requestAnimationFrame(observeAll);
     });
   });
+
+  function openLinkedTab() {
+    const panel = Array.from(document.querySelectorAll("[data-panel]"))
+      .find((item) => item.dataset.panel === location.hash.slice(1));
+    if (!panel) return;
+    const section = panel.closest("section");
+    const tab = Array.from(section.querySelectorAll("[data-tab]"))
+      .find((button) => section.id + "-" + button.dataset.tab === panel.dataset.panel);
+    if (tab) {
+      tab.click();
+      (panel.id === "fly-sword" ? panel : section).scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", openLinkedTab);
+  if (location.hash) requestAnimationFrame(openLinkedTab);
 
   /* ================= 交互：吸顶导航 ================= */
   const nav = $("#nav");

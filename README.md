@@ -18,12 +18,18 @@ site/
 │   └── img/              # 公司与人物图片
 │       ├── companies/
 │       └── people/
-└── fly/                  # 「御剑飞行·深圳」Cesium 3D 游戏子页（原样托管，勿改）
+└── fly/                  # 「御剑飞行·深圳」三维飞行模拟
     ├── index.html
-    ├── css/  └── js/
+    ├── src/              # Three.js 渲染、城市与御剑操控
+    ├── models/           # 飞剑、楼宇、树木与车辆
+    └── city.json[.gz]    # 深圳道路和楼宇数据，压缩版与原始版内容相同
 ```
 
 ## 本地预览
+
+主站「飞行 → 御剑飞行」在页内加载深圳场景，也可直接访问 `/fly/`。从会展中心附近起飞，WASD 移动，空格和 Ctrl 升降，V 切换视角，E 突进，T 切换昼夜，F 寻找地标。触屏按住按钮移动，在画面上拖动转向。
+
+城市场景来自 Kin 的 [GTA Shenzhen v0.5.0](https://gtashenzhen.com/) 和 [bear20252026 的学习研究用重建工程](https://github.com/bear20252026/gtashenzhen#来源与版权)。原站三维模型与代码版权归原作者。城市道路和建筑轮廓来自 [© OpenStreetMap contributors，ODbL](https://www.openstreetmap.org/copyright)。扶摇计划添加了自制飞剑模型、御剑操控和站内嵌入。Three.js 的 MIT 许可证见 [THREE-LICENSE.txt](fly/src/THREE-LICENSE.txt)。
 
 在 `site/` 目录下任选一种：
 
@@ -57,7 +63,8 @@ npx serve .
     source: "https://原图来源页面 URL",
     license: "许可说明，如 CC BY-SA 4.0（Wikimedia Commons）"
   },
-  link: "https://公司官网"
+  link: "https://厂商机型资料页",
+  news: "https://厂商公布近期进展的来源页"  // 可选
 }
 ```
 
@@ -73,14 +80,14 @@ npx serve .
 ```js
 { name: "", org: "职务", bio: "简介",
   img: { src: "assets/img/people/xxx.jpg", source: "...", license: "..." },  // 或 null → 自动首字母头像
-  x: { url: "https://x.com/xxx", note: "个人 X 账号（已核实）/ 公司官方账号" } }
+  x: { url: "人物履历或机构原文的网址", note: "资料发布方" } }
 ```
 
 ### 加一个展会 / 体验（`data/build-fly.js` → `DATA_FLY`）
 
 ```js
-{ name: "展会名", date: "2026-09-16 至 09-17", location: "场馆", distance: "本地",
-  desc: "……", url: "https://官网", hot: true }   // hot=true 会有高亮顶条
+{ name: "展会名", start: "2026-09-16", end: "2026-09-17", location: "场馆", distance: "本地",
+  desc: "……", url: "https://主办方展期页" }   // 日期为北京时间，日历自动显示展期状态
 ```
 
 ### 给在线书库加一本书（`data/learn.js` → `library`）

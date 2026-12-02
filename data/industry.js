@@ -1,7 +1,7 @@
 /* ============================================================
  * 扶摇计划 · 数据文件：观业 Industry（公司图鉴 / 失败案例馆 / 大佬名录）
  * img: { src, source, license } —— source 为原始来源 URL，license 为许可说明
- * x: { url, note } —— note 注明是个人账号还是公司官方账号
+ * x: { url, note } —— 人物资料的链接和发布方
  * ============================================================ */
 
 window.DATA_INDUSTRY = {
@@ -15,11 +15,12 @@ window.DATA_INDUSTRY = {
       status: "上市公司（NYSE: JOBY）",
       route: "倾转旋翼",
       products: "Joby S4",
-      specs: { seats: "1 飞行员 + 4 乘客", range: "约 160 km", speed: "约 320 km/h", price: "待定（空中出租车运营制）" },
-      features: "倾转旋翼标杆：6 个可倾转旋翼，噪音目标仅为直升机百分之一；丰田重仓投资，已获 FAA 认证大部分阶段，迪拜 6 年独家空中出租车权；氢电验证机曾创 840km 续航纪录。",
-      limits: "倾转过渡段控制复杂，适航审定周期长；至今未大规模商业运营，持续烧钱。",
+      specs: { seats: "1 名驾驶员 + 4 名乘客", range: "设计目标约 160 km", speed: "最高约 322 km/h", price: "运营服务定价" },
+      features: "Joby 在 2026 年 11 月披露，美国联邦航空局（FAA）第五阶段型号审定已完成多项可计入审定的试验，并已在得克萨斯州和佛罗里达州开展电动空中出租车试飞。",
+      limits: "商业运行还涉及运营批准、起降场及充电设施。",
       img: { src: "assets/img/companies/joby_s4.jpg", source: "https://commons.wikimedia.org/wiki/File:Joby_Aviation_S4_experimental_eVTOL_aircraft_at_Edwards_AFB.jpg", license: "公有领域（美国空军摄于 Edwards AFB，Wikimedia Commons）" },
-      link: "https://www.jobyaviation.com/"
+      link: "https://www.jobyaviation.com/technology",
+      news: "https://ir.jobyaviation.com/news-events/press-releases/detail/197/joby-reports-third-quarter-2026-financial-results"
     },
     {
       id: "archer",
@@ -28,24 +29,26 @@ window.DATA_INDUSTRY = {
       status: "上市公司（NYSE: ACHR）",
       route: "倾转旋翼（部分倾转）",
       products: "Midnight",
-      specs: { seats: "1 飞行员 + 4 乘客", range: "约 160 km", speed: "约 240 km/h", price: "待定" },
-      features: "12 旋翼（前 6 倾转、后 6 固定），冗余度高；与美联航、Stellantis 深度绑定；目标城市 10-50 英里短途高频摆渡，噪音目标为直升机百分之一。",
-      limits: "同样处于取证烧钱期；12 电机系统维护复杂度存疑。",
+      specs: { seats: "1 名驾驶员 + 4 名乘客", range: "设计上限约 161 km", speed: "最高约 241 km/h", price: "依运营方案" },
+      features: "Archer 于 2026 年 11 月 30 日宣布 Midnight 已完成在洛杉矶的首次有人驾驶飞行。当地试飞计划以霍桑机场为基地。",
+      limits: "洛杉矶目前披露的是试飞进展，面向公众售票还需要相应的型号和运营批准。",
       img: { src: "assets/img/companies/archer_midnight.jpg", source: "https://www.archer.com/", license: "Archer 官网媒体图，版权归 Archer Aviation，仅作学习展示" },
-      link: "https://www.archer.com/"
+      link: "https://archer.com/midnight",
+      news: "https://www.investors.archer.com/news/news-details/2026/Archers-Midnight-Electric-Air-Taxi-Begins-Flying-in-Los-Angeles/default.aspx"
     },
     {
       id: "beta",
       name: "Beta Technologies",
       country: "美国",
-      status: "初创（已 IPO 辅导/融资超 10 亿美元）",
+      status: "上市公司（NYSE: BETA）",
       route: "复合翼（Lift + Cruise）",
       products: "ALIA A250（eVTOL）/ ALIA CX300（eCTOL）",
-      specs: { seats: "1 飞行员 + 5 乘客（或货运）", range: "约 400 km", speed: "约 270 km/h", price: "未公开" },
-      features: "先做常规起降的 CX300 积累运营数据，再推垂直起降版——“电动赛斯纳”务实路线；自建充电网络，客户含 UPS、空军、新西兰航空。",
-      limits: "复合翼巡航时垂起旋翼为死重；货运优先策略意味着载人运营更晚。",
+      specs: { seats: "A250：1 名驾驶员 + 5 名乘客", range: "A250：官网未列实飞值", speed: "A250 最高约 283 km/h", price: "依配置询价" },
+      features: "BETA 在 2026 年 11 月披露，A250 获 FAA 市场调查类特殊适航证，可搭载潜在客户进行演示。CX300 是同系列的常规起降机型。",
+      limits: "两种构型的能耗不同。官网的 336 海里实飞纪录属于常规起降版 CX300。",
       img: { src: "assets/img/companies/beta_alia.jpg", source: "https://commons.wikimedia.org/wiki/File:BETA_ALIA_at_Duke_Field.jpg", license: "公有领域（美国空军，Wikimedia Commons）" },
-      link: "https://www.beta.team/"
+      link: "https://beta.team/aircraft",
+      news: "https://investors.beta.team/financials/annual-reports/content/0001628280-26-069120/q32026earningsrelease.htm"
     },
     {
       id: "vertical",
@@ -53,12 +56,13 @@ window.DATA_INDUSTRY = {
       country: "英国",
       status: "上市公司（NYSE: EVTL）",
       route: "倾转旋翼",
-      products: "VX4",
-      specs: { seats: "1 飞行员 + 4 乘客", range: "约 160 km", speed: "约 240 km/h", price: "约 400-500 万美元/架（目录价）" },
-      features: "欧洲倾转旋翼代表，罗罗电推进合作方；2024 年起完成多轮有人推力试飞。",
-      limits: "资金链长期紧张，多次濒临断粮；英国航空产业链萎缩放大其供应链风险。",
+      products: "Valo（开发机型）/ VX4（原型机）",
+      specs: { seats: "Valo：最多 6 名乘客", range: "设计上限约 161 km", speed: "设计上限约 241 km/h", price: "依配置询价" },
+      features: "Valo 延续 VX4 原型机的试飞成果。2026 年 9 月，公司为审定及早期生产用机启用新的总装中心，11 月公布取得 AS9100 航空航天质量管理体系认证。",
+      limits: "AS9100 针对企业质量管理体系，飞机型号还需单独审定。",
       img: { src: "assets/img/companies/vertical_vx4.jpg", source: "https://commons.wikimedia.org/wiki/File:Vertical_Aerospace_VX4_(scale_model)_front_top_view_in_event_space_of_Daimaru_Umeda_October_23,_2024.jpg", license: "CC BY-SA 4.0（Wikimedia Commons，图为大阪展出的比例模型）" },
-      link: "https://vertical-aerospace.com/"
+      link: "https://vertical-aerospace.com/wp-content/uploads/2025/12/Vertical-Aerospace-unveils-Valo-the-eVTOL-aircraft-set-to-redefine-urban-air-mobility-and-usher-in-a-new-era-of-flight-1.pdf",
+      news: "https://investor.vertical-aerospace.com/news/"
     },
     {
       id: "jetson",
@@ -66,12 +70,13 @@ window.DATA_INDUSTRY = {
       country: "瑞典 / 美国",
       status: "初创",
       route: "多旋翼（八旋翼）",
-      products: "Jetson One",
-      specs: { seats: "1 人", range: "约 32 km（飞行约 20 分钟）", speed: "约 102 km/h", price: "约 9.2 万美元起（近年涨至 12.8 万美元）" },
-      features: "唯一真正开卖的单人 eVTOL：按美国 Part 103 超轻机规则无需执照；铝合金+碳纤维机身，整机约 86kg；创始人亲自做竞速演示，交付排到数年之后。",
-      limits: "航时仅 20 分钟级，本质是大玩具/工具；Part 103 路线在其他国家不通用；单人是性能上限也是市场天花板。",
+      products: "Jetson ONE",
+      specs: { seats: "1 人", range: "厂方给出航时约 20 分钟", speed: "软件限速 102 km/h", price: "14.8 万美元，另计税费" },
+      features: "这款单座八旋翼飞行器采用铝制框架，含电池质量为 115 kg。厂商订购页已列出完成交付的批次，2026、2027 年生产名额已订完。",
+      limits: "约 20 分钟是厂方标注的航时，实际可用时间受载荷和环境影响。",
       img: { src: "assets/img/companies/jetson_one.jpg", source: "https://www.jetson.com/", license: "Jetson 官网媒体图，版权归 Jetson AB，仅作学习展示" },
-      link: "https://jetson.com/"
+      link: "https://jetson.com/jetson-one",
+      news: "https://jetson.com/order"
     },
     {
       id: "ehang",
@@ -80,24 +85,26 @@ window.DATA_INDUSTRY = {
       status: "上市公司（NASDAQ: EH）",
       route: "多旋翼（16 旋翼）",
       products: "EH216-S",
-      specs: { seats: "2 乘客（无人驾驶）", range: "约 30-35 km", speed: "约 130 km/h", price: "约 239 万元人民币/架" },
-      features: "全球首个集齐 TC/PC/AC 三证的载人 eVTOL（2023-2024，中国民航局）；无人驾驶+指挥调度中心模式，主打低空文旅观光。",
-      limits: "航程仅 30km 级，城市内摆渡勉强、城际无望；无人驾驶的公众接受度与保险体系仍需时间。",
-      img: { src: "assets/img/companies/ehang_216.jpg", source: "https://commons.wikimedia.org/wiki/File:Ehang_216.jpg", license: "CC BY-SA 4.0（Wikimedia Commons）" },
-      link: "https://www.ehang.com/"
+      specs: { seats: "2 名乘客", range: "30 km", speed: "设计最高 130 km/h", price: "中国指导价 239 万元（2024 年公布）" },
+      features: "2026 年 11 月 11 日，EH216-S 在斯里兰卡科伦坡完成载人验证飞行。在中国，该型机已取得型号合格证、生产许可证和标准适航证，运营方也已获得运营合格证。",
+      limits: "科伦坡项目处于飞行验证阶段。后续服务范围取决于当地运行批准。",
+      img: { src: "assets/img/companies/ehang_216.jpg", source: "https://commons.wikimedia.org/wiki/File:Ehang_216.jpg", license: "CarlosVdeHabsburgo · CC BY-SA 4.0（图为 EHang 216）" },
+      link: "https://www.ehang.com/ehang216s/",
+      news: "https://ir.ehang.com/news-releases/news-release-details/ehang-marks-sri-lankas-first-human-carrying-evtol-flights"
     },
     {
       id: "xpeng",
-      name: "小鹏汇天",
+      name: "小鹏汇天 ARIDGE",
       country: "中国（广州）",
       status: "初创（小鹏汽车生态，已获大额融资）",
-      route: "多旋翼",
-      products: "旅航者 X2 / 陆地航母（模块化飞行汽车）",
-      specs: { seats: "X2：2 人；陆地航母飞行器：2 人", range: "X2 约 35 分钟航时", speed: "X2 约 130 km/h", price: "陆地航母预售价约 200 万元以内" },
-      features: "“陆地航母”把车+飞行器打包：车是飞行器的母舰、充电桩与运输工具，预订量数千；创始人赵德力从航模玩家出身，是最“个人飞行器”气质的中国公司。",
-      limits: "飞行体仍是多旋翼，航时/航程受电池约束；C 照驾驶的“车+机”法规组合无前例，运营场景待验证。",
-      img: { src: "assets/img/companies/xpeng_x2.jpg", source: "https://commons.wikimedia.org/wiki/File:XPeng_X2_at_Auto_Guangzhou_2023_20231126-A.jpg", license: "CC BY-SA 4.0（Wikimedia Commons，2023 广州车展实拍）" },
-      link: "https://www.aeroht.com/"
+      route: "多旋翼 / 倾转旋翼",
+      products: "陆地航母（分体式）/ A868（倾转混动）/ X2（早期机型）",
+      specs: { seats: "A868：6 座设计", range: "A868 设计目标约 500 km", speed: "A868 设计目标约 360 km/h", price: "依产品及配置询价" },
+      features: "2026 年 9 月，汇天与阿联酋拉斯海玛签署合作协议，共建监管沙盒，在当地监管下验证飞行汽车的运行方式。",
+      limits: "A868 的航程和速度为厂家设计目标，实际性能有待后续试飞与审定。",
+      img: { src: "assets/img/companies/xpeng_x2.jpg", source: "https://commons.wikimedia.org/wiki/File:XPeng_X2_at_Auto_Guangzhou_2023_20231126-A.jpg", license: "Tim Wu · CC BY-SA 4.0（广州车展，图为 X2）" },
+      link: "https://intl.aridge.com/news?id=249",
+      news: "https://intl.aridge.com/news?id=289"
     },
     {
       id: "autoflight",
@@ -105,12 +112,13 @@ window.DATA_INDUSTRY = {
       country: "中国（上海/昆山）",
       status: "初创",
       route: "复合翼（Lift + Cruise）",
-      products: "盛世龙 Prosperity（载人）/ 大白鲨、凯瑞鸥 CarryAll（货运）",
-      specs: { seats: "盛世龙：1 飞行员 + 4 乘客", range: "约 250 km", speed: "约 200 km/h", price: "未公开" },
-      features: "曾创 250.3km 单次充电飞行世界纪录；货运版凯瑞鸥已获型号合格证并实现跨城/跨海载货飞行，货运先行积累数据。",
-      limits: "载人版取证仍在途；复合翼方案悬停死重带来的商载折扣明显。",
-      img: { src: "assets/img/companies/autoflight_carryall.jpg", source: "https://commons.wikimedia.org/wiki/File:AutoFlight._eVTOL._%D0%93%D1%80%D1%83%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9_(CARRYALL).jpg", license: "CC BY 4.0（Wikimedia Commons，图为货运版 CarryAll）" },
-      link: "https://www.autoflight.com/"
+      products: "盛世龙 Prosperity（载人）/ 凯瑞鸥 CarryAll（货运）/ 天际龙 V5000",
+      specs: { seats: "盛世龙：1 名驾驶员 + 4 名乘客", range: "盛世龙设计值 250 km 以上", speed: "盛世龙巡航 200 km/h 以上", price: "依配置询价" },
+      features: "峰飞分别开发载人及货运构型。2026 年 11 月，公司公布两种吨级、五架 eVTOL 完成混合编队飞行。",
+      limits: "货运型号与载人型号分别取证，应用范围由各型号的批准文件确定。",
+      img: { src: "assets/img/companies/autoflight_carryall.jpg", source: "https://commons.wikimedia.org/wiki/File:AutoFlight._eVTOL._%D0%93%D1%80%D1%83%D0%B7%D0%BE%D0%B2%D0%BE%D0%B9_(CARRYALL).jpg", license: "Adil Ospantayev · CC BY 4.0（图为货运版 CarryAll）" },
+      link: "https://autoflight.com/assets/uploads/files/autoflight-prosperity-i-specs-062023.pdf",
+      news: "https://www.autoflight.com/zh/news/"
     },
     {
       id: "volant",
@@ -118,12 +126,12 @@ window.DATA_INDUSTRY = {
       country: "中国（上海）",
       status: "初创",
       route: "复合翼（Lift + Cruise）",
-      products: "VE25",
-      specs: { seats: "1 飞行员 + 5 乘客", range: "约 200-400 km（不同版本）", speed: "约 235 km/h", price: "未公开" },
-      features: "客运级复合翼代表，VE25 定位城市群空中出行，已获南航通航等数百架意向订单，团队多来自商飞/航空体制内。",
-      limits: "起步晚于头部，取证进度与资金厚度均待观察。",
+      products: "VE25-100 天行",
+      specs: { seats: "6 座", range: "设计值 200–400 km", speed: "巡航 235 km/h", price: "依配置询价" },
+      features: "2026 年 5 月，AC101 完成有人驾驶全转换飞行。10 月召开型号第四次适航集中审查会，11 月适航验证机 AC102 完成有人驾驶首飞。",
+      limits: "各项性能为厂商公布的设计值，载荷与任务条件会影响可用航程。",
       img: { src: "assets/img/companies/volant_ve25.jpg", source: "https://www.aamshanghai.com/zigong-changqi-ziben-wolante-qifei2026.html", license: "VE25-100 原型机下线仪式照片（自贡创发集团/沃兰特，经 AAM Shanghai 转载），仅作学习展示" },
-      link: "https://www.volantaerotech.com/"
+      link: "https://www.volantaerotech.com/product.html"
     },
     {
       id: "tcab",
@@ -132,24 +140,26 @@ window.DATA_INDUSTRY = {
       status: "初创",
       route: "倾转旋翼",
       products: "E20",
-      specs: { seats: "1 飞行员 + 4 乘客", range: "约 200 km", speed: "约 260 km/h", price: "未公开" },
-      features: "中国倾转旋翼路线的代表，E20 对标 Joby/Archer 级别性能；已进入民航局型号合格审定程序。",
-      limits: "倾转路线的过渡段控制与适航审定难度在中国供应链体系下同样存在。",
+      specs: { seats: "1 名驾驶员 + 4 名乘客", range: "设计最大 200 km", speed: "设计最高 320 km/h", price: "依配置询价" },
+      features: "E20 已完成倾转过渡试飞。2026 年 4 月，时的科技与民机试飞中心签署合作协议，10 月在马来西亚展示该机型。",
+      limits: "倾转过渡涉及不同飞行状态之间的控制切换，是试飞验证的重要环节。",
       img: { src: "assets/img/companies/tcab_e20.jpg", source: "https://commons.wikimedia.org/wiki/File:TCab_Tech_1.jpg", license: "CC BY-SA 4.0（Wikimedia Commons）" },
-      link: "https://www.tcabtech.com/"
+      link: "https://www.tcabtech.com/tcab-tech-introduction/",
+      news: "https://www.tcabtech.com/"
     },
     {
       id: "aerofugia",
       name: "沃飞长空 Aerofugia",
       country: "中国（成都）",
       status: "初创（吉利科技集团旗下）",
-      route: "复合翼",
-      products: "AE200",
-      specs: { seats: "1 飞行员 + 5 乘客", range: "约 200 km", speed: "约 230 km/h", price: "未公开" },
-      features: "背靠吉利集团（收购美国 Terrafugia 的资产与经验），AE200 为全国首个获民航局适航审定受理的有人驾驶载人 eVTOL，已获华龙航空 100 架订单。",
-      limits: "复合翼构型的商载-航程权衡；集团资源是优势也是路径依赖。",
+      route: "倾转旋翼",
+      products: "AE200-100",
+      specs: { seats: "3–6 座布局", range: "最大 200 km", speed: "巡航 230 km/h", price: "依配置询价" },
+      features: "AE200-100 技术验证机完成倾转过渡试验后，公司于 2025 年 12 月完成首架量产构型飞机第一阶段验证试飞，并在 2026 年推进试飞与维修人才培养。",
+      limits: "航程与巡航速度为厂商公布的实验工况参数，最终指标依适航审定结果确定。",
       img: { src: "assets/img/companies/aerofugia_ae200.jpg", source: "https://www.aerofugia.com/businesscenter/uam", license: "沃飞长空官网媒体图（AE200 场景渲染图），版权归沃飞长空，仅作学习展示" },
-      link: "https://www.aerofugia.com/"
+      link: "https://www.aerofugia.com/news/307",
+      news: "https://www.aerofugia.com/newslist?page=1"
     }
   ],
 
@@ -158,22 +168,24 @@ window.DATA_INDUSTRY = {
     {
       name: "Lilium",
       country: "德国",
-      years: "2015 - 2024",
+      years: "2024 年进入破产程序，2025 年出售专利",
       route: "涵道风扇（36 个电动涵道喷气）",
       funding: "融资超 10 亿美元，SPAC 上市",
-      story: "2024 年 10 月申请破产：涵道风扇在小尺度效率增益明显，但 Lilium 把它放大到 7 座载人机——涵道结构增重与悬停功率需求吃掉了所有商载与航程余量，纸面航程持续缩水，资金链先于技术断裂。",
+      story: "Lilium 的德国子公司于 2024 年 10 月申请破产。2025 年，Archer 以 1800 万欧元收购其约 300 项专利资产，涉及电推进、飞控和涵道风扇等领域。",
+      source: "https://investors.archer.com/news/news-details/2025/Archer-To-Acquire-Los-Angeles-Airport-As-Strategic-Air-Taxi-Network-Hub-and-AI-Testbed/default.aspx",
       lessons: ["涵道效率增益随尺度增大而衰减，小机型的账不能算到大飞机上", "融资额不能替代物理学：悬停功率是硬约束", "先造能飞的简化验证机，而不是先画完美整机"],
-      img: { src: "assets/img/companies/lilium_jet.jpg", source: "https://commons.wikimedia.org/wiki/File:Lilium_Jet.jpg", license: "CC0（Wikimedia Commons）" }
+      img: { src: "assets/img/companies/lilium_jet.jpg", source: "https://commons.wikimedia.org/wiki/File:Lilium_Jet.jpg", license: "Mathious Ier · CC0 1.0（Wikimedia Commons）" }
     },
     {
       name: "Volocopter",
       country: "德国",
-      years: "2011 - 2025",
+      years: "2024 年进入重整，2025 年并入钻石飞机",
       route: "多旋翼（18 旋翼 VoloCity）",
       funding: "融资超 6 亿美元（吉利、戴姆勒等）",
-      story: "多旋翼路线的欧洲旗手，2024 年 12 月申请破产重整：德国政府拒绝贷款担保成为最后一根稻草；2025 年被中国万丰集团收购资产。技术路线本身没错——错在载人取证的烧钱速度远超融资速度。",
+      story: "2024 年 12 月，公司申请破产重整。2025 年 3 月，公司并入万丰旗下的奥地利钻石飞机集团，继续推进 VoloCity 的研制。2026 年 4 月又推出面向飞行学校等用户的超轻型多旋翼 VoloXPro。",
+      source: "https://www.volocopter.com/en/newsroom/volocopter-launches-new-product-voloxpro",
       lessons: ["多旋翼航程短决定了它只能是“空中摆渡”，商业模型撑不起载人取证成本", "适航审定时间表不可控，现金流必须按最坏情况准备", "创始于 2011 年的先发优势，在 13 年里被耗尽"],
-      img: { src: "assets/img/companies/volocopter_2x.jpg", source: "https://commons.wikimedia.org/wiki/File:Volocopter_2X_at_IAA_2017_2.jpg", license: "CC BY-SA 4.0（Wikimedia Commons）" }
+      img: { src: "assets/img/companies/volocopter_2x.jpg", source: "https://commons.wikimedia.org/wiki/File:Volocopter_2X_at_IAA_2017_2.jpg", license: "Spielvogel · CC BY-SA 4.0（Wikimedia Commons）" }
     },
     {
       name: "Kitty Hawk",
@@ -182,8 +194,8 @@ window.DATA_INDUSTRY = {
       route: "多条路线并行（Flyer 多旋翼 / Cora 复合翼 / Heaviside 倾转）",
       funding: "Larry Page 个人注资超 1 亿美元",
       story: "Google 联合创始人 Larry Page 出资、Sebastian Thrun 领衔的明星公司，2022 年 9 月宣布关停。单座 Flyer 因监管与商用前景有限于 2020 年停产；Cora 项目 2019 年并入与波音的合资公司 Wisk 后，Kitty Hawk 本体失去存在意义。",
-      lessons: [" billionaire 个人资助的项目没有“必须盈利”的外部约束，也缺乏活下去的进化压力", "多机型并行摊薄了工程火力", "单人娱乐飞行器的市场天花板比想象中低"],
-      img: { src: "assets/img/companies/kittyhawk_cora.jpg", source: "https://commons.wikimedia.org/wiki/File:Wisk_Generation_5_Cora_(10-20-2022).jpg", license: "CC BY-SA 4.0（Wikimedia Commons，图为 Cora 后继机型 Wisk Gen 5）" }
+      lessons: ["个人资助的项目没有“必须盈利”的外部约束，也缺乏活下去的进化压力", "多机型并行摊薄了工程火力", "单人娱乐飞行器的市场天花板比想象中低"],
+      img: { src: "assets/img/companies/kittyhawk_cora.jpg", source: "https://commons.wikimedia.org/wiki/File:Wisk_Generation_5_Cora_(10-20-2022).jpg", license: "ZLEA · CC BY-SA 4.0（图为 Wisk 第五代 Cora）" }
     },
     {
       name: "Martin Jetpack",
@@ -213,7 +225,7 @@ window.DATA_INDUSTRY = {
       funding: "融资数千万欧元",
       story: "“飞行汽车”美学的巅峰之作：机翼折叠上路、展开起飞，拿过红点设计奖。但能在路上开的车和能安全飞的飞机，对重量与结构的要求根本矛盾——妥协的产物是 both worse。多次延期后公司 2023 年前后停止运营。",
       lessons: ["“既是车又是飞机”是伪需求叠加两套最差约束", "设计奖不等于产品力", "飞行汽车的可行形态更可能是小鹏汇天式“车+机分离”，而不是一体化变形"],
-      img: { src: "assets/img/companies/aeromobil.jpg", source: "https://commons.wikimedia.org/wiki/File:AEROMOBIL,_SRO_(27448580834).jpg", license: "CC0（Wikimedia Commons）" }
+      img: { src: "assets/img/companies/aeromobil.jpg", source: "https://commons.wikimedia.org/wiki/File:AEROMOBIL,_SRO_(27448580834).jpg", license: "摄影 Halime Sarrag · CC0 1.0（Wikimedia Commons）" }
     }
   ],
 
@@ -222,65 +234,65 @@ window.DATA_INDUSTRY = {
     {
       name: "JoeBen Bevirt",
       org: "Joby Aviation 创始人 / CEO",
-      bio: "连续创业者，斯坦福机械工程硕士，持有 160+ 项美国专利。2009 年创立 Joby，eVTOL 领域第一位亿万富翁。极度低调的工程师型 CEO。",
-      img: { src: "assets/img/people/joeben_bevirt.jpg", source: "https://commons.wikimedia.org/wiki/File:CES_2026_-_JoeBen_Bevirt_02.jpg", license: "CC BY-SA 4.0（Wikimedia Commons）" },
-      x: { url: "https://x.com/jobyaviation", note: "未找到可核实的个人 X 账号，此为 Joby 公司官方账号" }
+      bio: "2009 年创立 Joby，带领团队开发展示用原型机和电动空中出租车。此前参与创立实验室自动化设备公司 Velocity11。",
+      img: { src: "assets/img/people/joeben_bevirt.jpg", source: "https://commons.wikimedia.org/wiki/File:CES_2026_-_JoeBen_Bevirt_02.jpg", license: "Xuthoria · CC BY-SA 4.0（Wikimedia Commons）" },
+      x: { url: "https://ir.jobyaviation.com/about-us/management-team", note: "Joby 管理团队" }
     },
     {
       name: "Adam Goldstein",
       org: "Archer Aviation 联合创始人 / CEO",
-      bio: "与 Brett Adcock 共同创办人才平台 Vettery（1 亿美元售出）后，2018 年跨界创办 Archer。前对冲基金背景，擅长资本运作与叙事。",
+      bio: "2018 年与 Brett Adcock 共同创办 Archer。2022 年，公司从双 CEO 架构转为由 Goldstein 单独担任 CEO。",
       img: { src: "assets/img/people/adam_goldstein.jpg", source: "https://www.wallpaper.com/transportation/archer-aviation-interview-midnight-evtol-aircraft", license: "Wallpaper* 专访配图（图注：Archer CEO Adam Goldstein 与 Midnight），仅作学习展示" },
-      x: { url: "https://x.com/ArcherAviation", note: "未找到可核实的个人 X 账号，此为 Archer 公司官方账号" }
+      x: { url: "https://investors.archer.com/news/news-details/2022/Archer-Aviation-Announces-Leadership-Transition-Appoints-Adam-Goldstein-Sole-CEO/default.aspx", note: "Archer 任命公告" }
     },
     {
       name: "Brett Adcock",
-      org: "Archer 联合创始人（已退出）/ Figure AI 创始人",
-      bio: "连续创业者：Vettery → Archer（纽交所上市）→ 人形机器人公司 Figure。2022 年退出 Archer 管理层，如今是 X 上最活跃的硬科技创业者之一。",
-      img: { src: "assets/img/people/brett_adcock.jpg", source: "https://commons.wikimedia.org/wiki/File:Brett_Adcock_01.jpg", license: "CC BY-SA 4.0（Wikimedia Commons）" },
-      x: { url: "https://x.com/adcock_brett", note: "个人 X 账号（已核实）" }
+      org: "Archer 联合创始人 / Figure 创始人",
+      bio: "先后创办人才服务公司 Vettery、参与创办 Archer，并于 2022 年创办人形机器人公司 Figure。",
+      img: { src: "assets/img/people/brett_adcock.jpg", source: "https://commons.wikimedia.org/wiki/File:Brett_Adcock_01.jpg", license: "Brett Adcock · CC BY-SA 4.0（Wikimedia Commons）" },
+      x: { url: "https://www.brettadcock.com/bio", note: "本人履历" }
     },
     {
       name: "胡华智",
       org: "亿航智能创始人 / 董事长 / CEO",
-      bio: "航模爱好者出身，早年做应急指挥调度系统，2014 年创立亿航，把“无人驾驶载人航空器”从 PPT 做到全球首个三证齐全。",
+      bio: "曾负责应急指挥系统的研发，创办亿航后带领团队开发无人驾驶航空器。",
       img: { src: "assets/img/people/hu_huazhi.jpg", source: "http://www.caacnews.com.cn/special/7848/8049/20dln10/202501/t20250115_1384331.html", license: "中国民航网《对话胡华智》专访配图（右侧人物为胡华智，已裁切），仅作学习展示" },
-      x: { url: "https://x.com/ehang", note: "未找到可核实的个人 X 账号，此为亿航公司官方账号" }
+      x: { url: "https://ir.ehang.com/management/huazhi-hu", note: "亿航管理层资料" }
     },
     {
       name: "赵德力",
-      org: "小鹏汇天创始人",
-      bio: "湖南农村出身，高中辍学，当过保安、房产中介、餐馆老板，痴迷航模后卖房创业做飞行摩托。2020 年与何小鹏联手成立小鹏汇天——“个人飞行器”精神最纯粹的中国样本。",
+      org: "汇天创始人",
+      bio: "汇天开发分体式飞行汽车“陆地航母”。2026 年 8 月，公司公布第 1000 套电推进单元下线，赵德力介绍了该部件的验证进展。",
       img: { src: "assets/img/people/zhao_deli.jpg", source: "http://www.caacnews.com.cn/special/7848/8049/20dln10/202501/t20250113_1384224.html", license: "中国民航网《对话赵德力》专访配图，仅作学习展示" },
-      x: { url: "https://x.com/XPENG_AEROHT", note: "未找到可核实的个人 X 账号，此为小鹏汇天公司官方账号" }
+      x: { url: "https://intl.aridge.com/news?id=280", note: "汇天企业公告" }
     },
     {
       name: "Sebastian Thrun",
-      org: "Kitty Hawk 创始人 / Udacity / Google X",
-      bio: "斯坦福教授，谷歌无人车之父，Udacity 创始人。受 Larry Page 之托执掌 Kitty Hawk，是 AI、机器人与飞行三个领域的交叉点人物。",
-      img: { src: "assets/img/people/sebastian_thrun.jpg", source: "https://commons.wikimedia.org/wiki/File:Sebastian_Thrun_at_IAA_2019_IMG_0893.jpg", license: "CC BY-SA 4.0（Wikimedia Commons）" },
-      x: { url: "https://x.com/SebastianThrun", note: "个人 X 账号（已核实）" }
+      org: "Kitty Hawk 前 CEO / Udacity 创始人",
+      bio: "曾领导斯坦福大学的自动驾驶研究，参与创办 Udacity，后在 Kitty Hawk 研发个人航空器。",
+      img: { src: "assets/img/people/sebastian_thrun.jpg", source: "https://commons.wikimedia.org/wiki/File:Sebastian_Thrun_at_IAA_2019_IMG_0893.jpg", license: "Alexander Migl · CC BY-SA 4.0（Wikimedia Commons）" },
+      x: { url: "https://robots.stanford.edu/cv.html", note: "斯坦福个人履历" }
     },
     {
       name: "Tomasz Patan",
-      org: "Jetson 联合创始人 / CTO",
-      bio: "波兰工程师，Jetson One 的总设计师，常年亲自驾驶原型机做极限测试（包括载人 eVTOL 竞速）。另有隐身创业项目 Volonaut Airbike。",
-      img: { src: "assets/img/people/tomasz_patan.jpg", source: "https://www.aviationtoday.com/2022/09/13/jetson-cto-talks-new-testing-facility-rd-evtol-production/", license: "Aviation Week (Aviation Today) 报道配图（Photo: Jetson），仅作学习展示" },
-      x: { url: "https://x.com/TomaszPatan", note: "个人 X 账号（已核实）" }
+      org: "Jetson 联合创始人 / Volonaut 创始人",
+      bio: "飞行器设计者，曾制造并试飞 Jetson 原型机，后公开展示 Volonaut Airbike。",
+      img: { src: "assets/img/people/tomasz_patan.jpg", source: "https://www.aviationtoday.com/2022/09/13/jetson-cto-talks-new-testing-facility-rd-evtol-production/", license: "Aviation Tech Today 专访，图片署名 Jetson" },
+      x: { url: "https://volonaut.com/tomaszpatan", note: "Volonaut 人物页" }
     },
     {
       name: "Kyle Clark",
-      org: "Beta Technologies 创始人 / CEO",
-      bio: "航空航天工程师、飞行员，前职业冰球运动员。以“先造能赚钱的电动飞机”的务实哲学著称，坚持不 SPAC、自建充电网络。",
+      org: "BETA Technologies 创始人 / CEO",
+      bio: "参与 ALIA 系列试飞，负责公司的设计、试验及审定战略，具备固定翼和旋翼机驾驶经验。",
       img: { src: "assets/img/people/kyle_clark.jpg", source: "https://www.salt.org/speakers/kyle-clark", license: "SALT 论坛演讲者官方头像，仅作学习展示" },
-      x: { url: "https://www.beta.team/", note: "未找到可核实的个人 X 账号，此为 Beta 公司官网" }
+      x: { url: "https://investors.beta.team/governance/leadership-team", note: "BETA 管理团队" }
     },
     {
       name: "郭亮",
       org: "沃飞长空 CEO / 首席科学家",
-      bio: "电子科大研究员、博士，曾率团队做出参与神舟飞船返回舱搜救的工业无人机，现执掌吉利旗下沃飞长空，主攻 AE200 载人 eVTOL 取证。",
+      bio: "参与推动 AE200 系列的研制。2026 年 11 月，沃飞长空在成都举办的行业活动中以此职务介绍郭亮。",
       img: { src: "assets/img/people/guo_liang.jpg", source: "http://www.caacnews.com.cn/special/7848/8049/20dln10/202506/t20250605_1387881.html", license: "中国民航网《对话郭亮》专访配图，仅作学习展示" },
-      x: { url: "https://www.aerofugia.com/", note: "未找到 X 账号，此为沃飞长空官网" }
+      x: { url: "https://www.aerofugia.com/news/326", note: "沃飞长空活动公告" }
     }
   ]
 };

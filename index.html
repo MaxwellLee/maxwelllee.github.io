@@ -31,7 +31,7 @@
   <div class="hero-media" aria-hidden="true">
     <img class="hero-poster" src="assets/img/shenzhen_dusk.jpg" alt="">
   </div>
-  <a class="hero-click" href="fly/index.html" target="_blank" rel="noopener" aria-label="进入御剑飞行 · 深圳"></a>
+  <a class="hero-click" href="#fly-sword" aria-label="进入御剑飞行 · 深圳"></a>
   <div class="hero-veil" aria-hidden="true"></div>
   <div class="hero-inner reveal">
     <p class="hero-kicker">Personal eVTOL Lab · Shenzhen</p>
@@ -39,8 +39,9 @@
     <p class="hero-tag">「抟扶摇而上者九万里」—— 从一间书房开始的个人电动垂直起降飞行器（eVTOL）学习与研发实验。</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#learn">开始探索</a>
+      <a class="btn btn-ghost" href="#fly-sword">御剑飞行 ↓</a>
     </div>
-    <p class="hero-hint">背景为深圳湾傍晚 · 点击背景仗剑起飞 ↗</p>
+    <p class="hero-hint">背景为深圳湾傍晚 · 点击背景仗剑起飞</p>
   </div>
   <div class="hero-cards reveal" id="home-cards"></div>
 </section>
@@ -59,8 +60,9 @@
   <div class="tab-panel active" data-panel="learn-routes">
     <div class="verdict reveal" id="routes-verdict"></div>
     <div class="route-grid" id="route-grid"></div>
-    <h3 class="sub-title reveal">能量密度：真正的瓶颈 <small>Wh/kg，数值越大越好</small></h3>
+    <h3 class="sub-title reveal">电芯比能量 <small>Wh/kg · 每千克完整电芯的电能</small></h3>
     <div class="energy-chart reveal" id="energy-chart"></div>
+    <p class="energy-context">各例采用厂商公布的测试条件。估算航程还需计入成组后的外壳、散热系统、飞行功耗及储备电量。氢与航空煤油的热值衡量燃料释放的热量，计算机载可用能量还要计入储罐、动力装置和转换损耗。</p>
   </div>
   <div class="tab-panel" data-panel="learn-resources">
     <h3 class="sub-title">在线书库 <small>FAA 官方手册 · 公有领域 · 点击章节直接阅读</small></h3>
@@ -69,7 +71,7 @@
     <div class="card-grid" id="free-books"></div>
     <h3 class="sub-title">推荐书籍 <small>购买或图书馆借阅</small></h3>
     <div class="card-grid" id="books"></div>
-    <h3 class="sub-title">公开课 <small>全部免费，按顺序学</small></h3>
+    <h3 class="sub-title">公开课程与自学资料</h3>
     <div class="card-grid" id="courses"></div>
     <h3 class="sub-title">中文平台补充</h3>
     <div class="card-grid" id="zh-media"></div>
@@ -100,9 +102,9 @@
   </div>
   <div class="tab-panel active" data-panel="build-sim">
     <div class="card-grid" id="sims"></div>
-    <h3 class="sub-title">第一年路线图 <small>理论与实践交替 · 总预算 3000 元级</small></h3>
+    <h3 class="sub-title">第一年路线图</h3>
     <div class="roadmap" id="roadmap"></div>
-    <h3 class="sub-title">第一年总预算</h3>
+    <h3 class="sub-title">第一年预算估算 <small>人民币 · 原方案</small></h3>
     <div class="table-wrap reveal"><table class="data-table" id="budget-table"></table></div>
     <p class="note reveal" id="budget-note"></p>
   </div>
@@ -145,20 +147,36 @@
   </header>
   <div class="tabs reveal" data-tabs="fly">
     <button class="tab active" data-tab="events">展会日历</button>
+    <button class="tab" data-tab="sword">御剑飞行</button>
     <button class="tab" data-tab="exp">体验飞行</button>
+    <button class="tab" data-tab="maps">深圳三维地图</button>
   </div>
   <div class="tab-panel active" data-panel="fly-events">
     <div class="card-grid" id="events"></div>
   </div>
+  <div class="tab-panel" id="fly-sword" data-panel="fly-sword">
+    <div class="flight-actions">
+      <a href="fly/" target="_blank" rel="noopener">独立窗口打开 ↗</a>
+      <button type="button" id="flight-fullscreen" hidden>全屏飞行</button>
+    </div>
+    <div id="flight-stage"></div>
+    <template id="flight-player"><iframe src="fly/" title="御剑深圳三维飞行" allowfullscreen></iframe></template>
+  </div>
   <div class="tab-panel" data-panel="fly-exp">
     <div class="card-grid" id="experiences"></div>
   </div>
-  <p class="fly-fallback reveal">封面未加载？<a href="fly/index.html" target="_blank" rel="noopener">从这里直接进入「御剑飞行 · 深圳」→</a></p>
+  <div class="tab-panel" data-panel="fly-maps">
+    <div class="card-grid">
+      <article class="info-card"><h4>3D 打卡深圳</h4><p>在莲花山、前海石和华强北等地点转动视角，看实地采集的街景。新华社与知天下 AI 于 2026 年 APEC 期间推出。</p><div class="links"><a href="https://3d.explorerglobal.cn/apec/" target="_blank" rel="noopener">游览实景</a><a href="https://h.xinhuaxmt.com/vh512/share/13373831" target="_blank" rel="noopener">新华社原文</a></div></article>
+      <article class="info-card"><h4>GTA Shenzhen</h4><p>Kin 依据开放街图的道路和建筑轮廓制作的深圳漫游游戏。用电脑按 V 切换飞行与步行，按 F 搜索地点。</p><div class="links"><a href="https://gtashenzhen.com/" target="_blank" rel="noopener">进入作者网站</a></div></article>
+    </div>
+  </div>
+  <noscript><a href="fly/">进入御剑深圳</a></noscript>
 </section>
 
 <footer id="footer">
   <p class="foot-title">扶摇计划 <span>PROJECT FUYAO</span></p>
-  <p class="foot-note">个人学习研究站点 · 内容仅供学习交流 · 图片版权见各卡片标注 · 主机型数据以各公司官方为准</p>
+  <p class="foot-note">资料核对至 <time datetime="2026-12-01">2026 年 12 月 1 日</time> · 机型性能以厂商公布口径为准 · 图片来源见卡片标注</p>
   <p class="foot-note">Built with ☁ &amp; 🌿 · Hosted on GitHub Pages</p>
 </footer>
 
