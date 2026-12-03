@@ -55,16 +55,21 @@
       <div class="book-head">
         <h4>${esc(b.title)}<small>${esc(b.en)}</small></h4>
         <span class="code">${esc(b.code)}</span>
-        <span class="toggle">展开章节</span>
+        <button class="toggle" type="button" aria-expanded="false" aria-controls="chapters-${esc(b.id)}">展开章节</button>
       </div>
-      <p class="book-desc">${esc(b.desc)} 来源：${extLink(b.source, "FAA 官方页面")}</p>
-      <div class="book-chapters">
+      <p class="book-desc">${esc(b.desc)} ${extLink(b.pdf, "整本 PDF")} · ${extLink(b.source, "FAA 官方目录")}</p>
+      <div class="book-chapters" id="chapters-${esc(b.id)}">
         ${b.chapters.map((c) => `<a href="${esc(c.file)}" target="_blank" rel="noopener" title="${esc(c.en)}">${esc(c.title)} <small>${esc(c.en)}</small></a>`).join("")}
       </div>
     </div>`).join("");
-  document.querySelectorAll("[data-book] .book-head").forEach((h) =>
-    h.addEventListener("click", () => h.closest("[data-book]").classList.toggle("open"))
-  );
+  document.querySelectorAll("[data-book] .book-head").forEach((head) => {
+    head.addEventListener("click", () => {
+      const open = head.closest("[data-book]").classList.toggle("open");
+      const button = head.querySelector(".toggle");
+      button.setAttribute("aria-expanded", String(open));
+      button.textContent = open ? "收起章节" : "展开章节";
+    });
+  });
 
   const simpleCard = (title, meta, note, links) => `
     <div class="info-card reveal">
@@ -74,13 +79,14 @@
       ${links ? `<div class="links">${links}</div>` : ""}
     </div>`;
 
+  const resourceLinks = (links = []) => links.map((link) => extLink(link.url, link.label)).join("");
   $("#free-books").innerHTML = L.freeBooks.map((b) =>
-    simpleCard(b.title, "免费官方", b.note, extLink(b.url, "前往获取"))).join("");
+    simpleCard(b.title, b.org, b.note, extLink(b.url, b.label) + resourceLinks(b.extra))).join("");
   $("#books").innerHTML = L.books.map((b) =>
-    simpleCard(b.title, b.author, b.note, null)).join("");
+    simpleCard(b.title, b.author, b.note, resourceLinks(b.extra))).join("");
   $("#courses").innerHTML = L.courses.map((c) =>
     simpleCard(c.title, c.org, c.note,
-      [extLink(c.url, "课程主页")].concat((c.extra || []).map((x) => extLink(x.url, x.label))).join(""))).join("");
+      extLink(c.url, c.label || "课程主页") + resourceLinks(c.extra))).join("");
   $("#zh-media").innerHTML = L.zhMedia.map((m) =>
     simpleCard(m.title, "中文", m.note, extLink(m.url, "前往"))).join("");
   $("#opensource").innerHTML = L.opensource.map((o) =>

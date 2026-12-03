@@ -102,8 +102,9 @@ window.DATA_LEARN = {
       title: "飞行员航空知识手册",
       en: "Pilot's Handbook of Aeronautical Knowledge",
       code: "FAA-H-8083-25C",
-      desc: "FAA 官方全彩入门百科：空气动力学、飞行原理、气象、发动机、法规，全球飞行员标准教材。美国政府作品，公有领域。",
+      desc: "美国联邦航空局（FAA）的英文入门手册。初学者可先读第 4 章飞行原理和第 5 章空气动力学。2025 年补遗单列在下方目录。",
       source: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+      pdf: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/faa-h-8083-25c.pdf",
       chapters: [
         { file: "assets/books/phak_25c_mosaic_addendum.pdf", title: "2025 年 MOSAIC 补遗", en: "FAA Addendum · 5 pages" },
         { file: "assets/books/phak_01_phak_front.pdf", title: "前言与致谢", en: "Front Matter" },
@@ -135,24 +136,25 @@ window.DATA_LEARN = {
       title: "直升机飞行手册",
       en: "Helicopter Flying Handbook",
       code: "FAA-H-8083-21B",
-      desc: "旋翼空气动力学、悬停与过渡飞行原理——理解旋翼类飞行器最直接的一本，eVTOL 自学者必读。美国政府作品，公有领域。",
+      desc: "英文手册。第 2 章用图解说明旋翼如何产生升力，第 3 章介绍驾驶员如何控制直升机。",
       source: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook",
+      pdf: "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/helicopter_flying_handbook.pdf",
       chapters: [
         { file: "assets/books/hfh_front.pdf", title: "前言", en: "Front Matter" },
         { file: "assets/books/hfh_contents.pdf", title: "目录", en: "Table of Contents" },
         { file: "assets/books/hfh_ch01.pdf", title: "第 1 章 · 直升机导论", en: "Introduction to the Helicopter" },
         { file: "assets/books/hfh_ch02.pdf", title: "第 2 章 · 飞行空气动力学", en: "Aerodynamics of Flight" },
         { file: "assets/books/hfh_ch03.pdf", title: "第 3 章 · 直升机飞行操纵", en: "Helicopter Flight Controls" },
-        { file: "assets/books/hfh_ch04.pdf", title: "第 4 章 · 部件与系统", en: "Components, Sections, and Systems" },
+        { file: "assets/books/hfh_ch04.pdf", title: "第 4 章 · 直升机部件与系统", en: "Helicopter Components, Sections, and Systems" },
         { file: "assets/books/hfh_ch05.pdf", title: "第 5 章 · 旋翼机飞行手册", en: "Rotorcraft Flight Manual" },
         { file: "assets/books/hfh_ch06.pdf", title: "第 6 章 · 重量与平衡", en: "Weight and Balance" },
         { file: "assets/books/hfh_ch07.pdf", title: "第 7 章 · 直升机性能", en: "Helicopter Performance" },
         { file: "assets/books/hfh_ch08.pdf", title: "第 8 章 · 地面程序与飞行准备", en: "Ground Procedures and Flight Preparations" },
         { file: "assets/books/hfh_ch09.pdf", title: "第 9 章 · 基本飞行机动", en: "Basic Flight Maneuvers" },
         { file: "assets/books/hfh_ch10.pdf", title: "第 10 章 · 高级飞行机动", en: "Advanced Flight Maneuvers" },
-        { file: "assets/books/hfh_ch11.pdf", title: "第 11 章 · 特情与危险", en: "Emergencies and Hazards" },
-        { file: "assets/books/hfh_ch12.pdf", title: "第 12 章 · 姿态仪表飞行", en: "Attitude Instrument Flying" },
-        { file: "assets/books/hfh_ch13.pdf", title: "第 13 章 · 夜间运行", en: "Night Operations" },
+        { file: "assets/books/hfh_ch11.pdf", title: "第 11 章 · 直升机特情与危险", en: "Helicopter Emergencies and Hazards" },
+        { file: "assets/books/hfh_ch12.pdf", title: "第 12 章 · 夜间运行", en: "Night Operations" },
+        { file: "assets/books/hfh_ch13.pdf", title: "第 13 章 · 有效的航空决策", en: "Effective Aeronautical Decision-Making" },
         { file: "assets/books/hfh_gloss_index.pdf", title: "术语表与索引", en: "Glossary & Index" }
       ]
     }
@@ -160,29 +162,73 @@ window.DATA_LEARN = {
 
   /* 在线免费书（外链） */
   freeBooks: [
-    { title: "Airplane Flying Handbook（FAA-H-8083-3C）", url: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook", note: "固定翼飞行教材，可按章节下载，官网另列补充材料。" },
-    { title: "Risk Management Handbook（FAA-H-8083-2A）", url: "https://www.faa.gov/regulationspolicies/handbooksmanuals/risk-management-handbook-faa-h-8083-2a", note: "FAA 风险识别、评估与航空决策教材。" },
-    { title: "Remote Pilot – sUAS Study Guide（FAA-G-8082-22）", url: "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf", note: "2016 年美国小型无人机驾驶员学习指南，用于了解考试主题与基础概念。国内飞行规定见本站政策栏。" },
-    { title: "Quest for Performance（NASA SP-468）", url: "https://ntrs.nasa.gov/citations/19850023776", note: "NASA 技术报告库收录的航空设计史，可下载原书。" },
-    { title: "Aviation Weather Handbook（FAA-H-8083-28B）", url: "https://www.faa.gov/regulationspolicies/handbooksmanuals/aviation/faa-h-8083-28b-aviation-weather-handbook", note: "FAA 于 2026 年 4 月更新的航空气象手册，涵盖天气系统与飞行气象资料。" }
+    { title: "飞机受到的四种力", org: "NASA · 英文图解", label: "在线阅读", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/four-forces-on-an-airplane/", note: "从一张受力图认识升力、重力、推力和阻力，适合作为飞行原理的第一篇阅读。", extra: [
+      { label: "空气动力学图解目录", url: "https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/learn-about-aerodynamics/" }
+    ] },
+    { title: "《2021中国的航天》", org: "国务院新闻办公室 · 中文", label: "在线阅读全文", url: "https://www.cnsa.gov.cn/n6758823/n6758844/n6760320/n6760321/c6813117/content.html", note: "2022 年 1 月发布的白皮书。可按主题阅读运载火箭、载人航天、月球探测和空间科学等内容。" },
+    { title: "Airplane Flying Handbook（FAA-H-8083-3C）", org: "FAA · 英文", label: "分章 PDF", url: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook", note: "固定翼飞行教材。整本约 261 MiB，手机阅读可先选章节。", extra: [
+      { label: "整本 PDF", url: "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/airplane_handbook/00_afh_full.pdf" },
+      { label: "2025 年补遗 PDF", url: "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/AFH_Addendum_(MOSAIC).pdf" }
+    ] },
+    { title: "Risk Management Handbook（FAA-H-8083-2A）", org: "FAA · 英文", label: "整本 PDF", url: "https://www.faa.gov/sites/faa.gov/files/2022-06/risk_management_handbook_2A.pdf", note: "以飞行中的实际情境讲解风险识别、评估和航空决策。" },
+    { title: "Remote Pilot – sUAS Study Guide（FAA-G-8082-22）", org: "FAA · 英文", label: "整本 PDF", url: "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf", note: "2016 年美国小型无人机驾驶员学习指南，适合了解基本概念。国内飞行规定见本站政策栏。" },
+    { title: "Quest for Performance（NASA SP-468）", org: "NASA · 英文", label: "原书 PDF", url: "https://ntrs.nasa.gov/api/citations/19850023776/downloads/19850023776.pdf", note: "以机型和性能图表回顾飞机设计的发展。PDF 保留原书插图。", extra: [
+      { label: "纯文本全文", url: "https://ntrs.nasa.gov/api/citations/19850023776/downloads/19850023776.txt" }
+    ] },
+    { title: "Aviation Weather Handbook（FAA-H-8083-28B）", org: "FAA · 英文", label: "整本 PDF", url: "https://www.faa.gov/sites/faa.gov/files/FAA-H-8083-28B.pdf", note: "2026 年 4 月版航空气象手册。可查阅天气系统、云与降水以及飞行气象资料。" }
   ],
 
-  /* 购买书籍 */
+  /* 配套教材与延伸阅读 */
   books: [
-    { title: "《多旋翼飞行器设计与控制》", author: "全权（北航）", note: "中文教材，建模、传感、估计、控制到决策全覆盖，配套 RflySim 仿真平台与慕课" },
-    { title: "《空气动力学基础》", author: "John D. Anderson", note: "空气动力学标准教材" },
-    { title: "Introduction to Flight", author: "John D. Anderson", note: "英文教材，讲解飞机性能、气动和飞行力学。" },
-    { title: "《自动控制原理》", author: "胡寿松", note: "国内控制理论标准教材（PID、频域分析）" },
-    { title: "《惯性导航》", author: "秦永元", note: "从惯性测量理解姿态、速度和位置估计。" },
-    { title: "Aircraft Design: A Conceptual Approach", author: "Daniel Raymer", note: "飞行器概念设计教材，可用于了解总体方案权衡。" }
+    { title: "《航空航天概论》第 5 版", author: "贾玉红 主编", note: "北航同名慕课参考教材，北京航空航天大学出版社，2022 年。课程公开页未提供教材全文 PDF，可用 ISBN 9787512438606 查询身边的图书馆。", extra: [
+      { label: "北航纸本馆藏", url: "https://space.lib.buaa.edu.cn/space/searchDetailLocal/mc99ed546bb0cccd6b76a272eecb6012d" },
+      { label: "课程参考书目", url: "https://www.icourse163.org/course/BUAA-89007?tid=1488267493#/info" }
+    ] },
+    { title: "《多旋翼飞行器设计与控制》", author: "全权 著 · 杜光勋等 译", note: "与北航多旋翼课程搭配，讲解建模、传感与控制。课程组另行提供免费中文教学课件。", extra: [
+      { label: "中文课件 PDF", url: "https://rfly.buaa.edu.cn/course/ch/LessonAllV2.pdf" },
+      { label: "作者团队教材介绍", url: "https://rfly.buaa.edu.cn/resources.html" }
+    ] },
+    { title: "Fundamentals of Aerodynamics（空气动力学基础）", author: "John D. Anderson · 英文第 7 版", note: "系统学习翼型、机翼和可压缩流动，电子版按平台授权租阅或购买。", extra: [
+      { label: "付费电子书", url: "https://www.vitalsource.com/products/fundamentals-of-aerodynamics-john-d-anderson-v9781265928728" },
+      { label: "英文版书目", url: "https://www.mheducation.com/highered/product/Fundamentals-of-Aerodynamics-Anderson.html" },
+      { label: "第 6 版双语纸书", url: "https://item.xhsd.com/items/110000102055793" }
+    ] },
+    { title: "Introduction to Flight", author: "John D. Anderson, Jr.、Mary L. Bowden · 英文第 9 版", note: "从大气性质、升力与阻力入手，衔接飞机性能和飞行力学。", extra: [
+      { label: "付费电子书", url: "https://www.vitalsource.com/products/introduction-to-flight-john-anderson-v9781260786163" },
+      { label: "出版社书目", url: "https://www.mheducation.com/highered/product/introduction-to-flight-anderson.html" }
+    ] },
+    { title: "《自动控制原理》第 8 版", author: "胡寿松、姜斌、张绍杰", note: "可先读出版社提供的 16 页样章，在飞机俯仰角控制示例中认识反馈回路。", extra: [
+      { label: "样章 PDF", url: "https://www.ecsponline.com/book_2019/2023/yz/9787030761736-008078-curved-sam.pdf" },
+      { label: "出版社目录", url: "https://www.ecsponline.com/goods.php?id=231486" }
+    ] },
+    { title: "《惯性导航》第 3 版", author: "秦永元", note: "从惯性测量理解姿态、速度和位置估计。出版社开放样章，科学文库全文阅读取决于所在机构的订阅权限。", extra: [
+      { label: "样章 PDF", url: "https://www.ecsponline.com/book_2019/2026/yz/9787030664082-003024-curved-sam.pdf" },
+      { label: "科学文库电子版", url: "https://book.sciencereading.cn/shop/book/Booksimple/show.do?id=BB45EE804E6493EB6E053020B0A0AB410000" }
+    ] },
+    { title: "Aircraft Design: A Conceptual Approach", author: "Daniel P. Raymer · 英文第 7 版", note: "从任务要求、机翼和动力选择理解飞机总体设计。可先在作者网站浏览目录。", extra: [
+      { label: "作者公开目录", url: "https://aircraftdesign.com/aircraft-design-a-conceptual-approach/" },
+      { label: "付费电子书", url: "https://www.vitalsource.com/products/aircraft-design-a-conceptual-approach-seventh-daniel-p-raymer-v9781624107153e" }
+    ] }
   ],
 
   /* 公开课 */
   courses: [
-    { title: "北航《多旋翼飞行器设计与控制》· 全权", org: "中国大学 MOOC", url: "https://www.icourse163.org/course/BUAA-1205700805", note: "北航课程，配套课件可在课程中心按章获取。", extra: [{ label: "课程中心（课件/仿真）", url: "https://rfly.buaa.edu.cn/course/" }] },
-    { title: "MIT OCW 16.100 Aerodynamics", org: "MIT", url: "https://ocw.mit.edu/courses/16-100-aerodynamics-fall-2005/", note: "空气动力学，讲义作业全免费" },
-    { title: "Introduction to Aeronautical Engineering I", org: "TU Delft OpenCourseWare", url: "https://ocw.tudelft.nl/courses/introduction-aeronautical-engineering/", note: "代尔夫特理工大学开放课件，从飞行史及基本气动原理入门，可自由浏览、下载。" },
-    { title: "MIT OCW 16.06 Principles of Automatic Control", org: "MIT", url: "https://ocw.mit.edu/courses/16-06-principles-of-automatic-control-fall-2012/", note: "自动控制原理" },
+    { title: "航空航天概论", org: "北京航空航天大学 · 中国大学 MOOC", label: "进入第 24 期", url: "https://www.icourse163.org/course/BUAA-89007?tid=1488267493#/info", note: "从飞机为什么能飞讲到航空发动机与航天器，无需专业基础。本期为 2026 年 9 月 14 日至 12 月 20 日，每周约 3 小时。访客可看大纲与书目，参加课程需登录。", extra: [
+      { label: "查看其他学期", url: "https://www.icourse163.org/course/BUAA-89007" }
+    ] },
+    { title: "问天寻梦 · 航天科技与星际探索", org: "四川大学 · 中国大学 MOOC", url: "https://www.icourse163.org/course/SCU-1470408194", note: "从科幻作品里的太空旅行进入航天史、人造卫星与空间飞行。课程大纲可直接浏览，参加课程需登录。" },
+    { title: "天宫课堂 · 第四课", org: "中国空间站 · 央视网", label: "观看课堂实录", url: "https://tv.cctv.com/2023/09/21/VIDEFrqOkHhZOI69xZ8kAdiF230921.shtml", note: "神舟十六号航天员在梦天实验舱演示球形火焰、动量守恒与陀螺实验。约 48 分钟，免登录观看。" },
+    { title: "多旋翼飞行器设计与控制", org: "北京航空航天大学 · 全权", url: "https://www.icourse163.org/course/BUAA-1205700805", note: "从旋翼建模学到姿态估计与控制。北航课程组提供 665 页中文课件，也可按章选读。", extra: [
+      { label: "中文课件 PDF", url: "https://rfly.buaa.edu.cn/course/ch/LessonAllV2.pdf" },
+      { label: "分章课件与仿真资料", url: "https://rfly.buaa.edu.cn/course/" }
+    ] },
+    { title: "MIT OCW 16.100 Aerodynamics", org: "麻省理工学院 · 英文", url: "https://ocw.mit.edu/courses/16-100-aerodynamics-fall-2005/", note: "从流体力学方程学到翼型与机翼，可按讲次选读。", extra: [
+      { label: "分讲讲义（PDF）", url: "https://ocw.mit.edu/courses/16-100-aerodynamics-fall-2005/pages/lecture-notes/" }
+    ] },
+    { title: "Introduction to Aeronautical Engineering I", org: "代尔夫特理工大学 · 英文", url: "https://ocw.tudelft.nl/courses/introduction-aeronautical-engineering/", note: "从飞行史进入空气动力学和飞机性能，可免费阅读、下载课件。学校预告平台将于 2026 年底迁移，课程地址可能变更。" },
+    { title: "MIT OCW 16.06 Principles of Automatic Control", org: "麻省理工学院 · 英文", url: "https://ocw.mit.edu/courses/16-06-principles-of-automatic-control-fall-2012/", note: "学习反馈系统的建模、稳定性与控制器设计，可按主题阅读板书讲义。", extra: [
+      { label: "分讲讲义（PDF）", url: "https://ocw.mit.edu/courses/16-06-principles-of-automatic-control-fall-2012/pages/lecture-notes/" }
+    ] },
     { title: "Brian Douglas 控制理论系列", org: "MathWorks", url: "https://www.mathworks.com/videos/tech-talks/controls.html", note: "按主题查找 PID、状态空间和卡尔曼滤波的视频与配套资料。" },
     { title: "Data-Driven Science & Engineering", org: "Steven Brunton / J. Nathan Kutz", url: "https://databookuw.com/", note: "教材作者维护的课程资源，包括数据、示例代码和讲课视频。" }
   ],
