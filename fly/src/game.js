@@ -7,7 +7,8 @@
  *   → 载具(≈5190) → 行人(≈5370) → 交通/小地图 → 加载 city.json(≈10890) → 启动(≈10880) → 搜索/HUD(≈11190+)
  */
 
-import {SwordFlight} from './sword-flight.js';
+import {SwordFlight} from './sword-flight.js?v=20261203-streets';
+import {forEachCityLine} from './city-coordinates.mjs';
 import {futianPlaces} from './futian-places.js';
 import {
   AnimationMixer,
@@ -1559,7 +1560,8 @@ function qd(e) {
           hillPad = 760 + p,
           onHill = Math.min(e, t) <= nd.x + hillPad && Math.max(e, t) >= nd.x - hillPad &&
             Math.min(r, n) <= nd.z + hillPad && Math.max(r, n) >= nd.z - hillPad,
-          a = _ || onHill ? Math.floor(i / 15) : 1;
+          // The hill mesh has 6.9 m cells. Longer straight chords cut through its crests.
+          a = onHill ? Math.ceil(i / 8) : _ ? Math.floor(i / 15) : 1;
         for (let i = 1; i < a; i++) S.push([e + (t - e) * i / a, r + (n - r) * i / a]);
       }
       S.push([t, n]);
@@ -1636,8 +1638,12 @@ function qd(e) {
       let c = -i * M * o,
         l = r * M * o,
         u = T[e],
-        d = $(t + c, n + l) + j + u,
-        g = $(t - c, n - l) + j + u;
+        // The rendered hill sits 3 cm above the height field. Allow another 3 cm
+        // for interpolation and taper both offsets over the patch's last 20 flat metres.
+        hillEdge = 760 - Math.max(Math.abs(t - nd.x), Math.abs(n - nd.z)),
+        hillClearance = 0.06 * Math.max(0, Math.min(1, hillEdge / 20)),
+        d = $(t + c, n + l) + j + u + hillClearance,
+        g = $(t - c, n - l) + j + u + hillClearance;
       if (E.push(t + c, d, n + l, t - c, g, n - l), D.push(0, 1, 0, 0, 1, 0), O.push(C[e], -1, C[e], 1), k.push(p, m, h, x, p, m, h, x), e > 0) {
         let t = ee + (e - 1) * 2;
         A.push(t, t + 2, t + 1, t + 1, t + 2, t + 3);
@@ -1915,7 +1921,8 @@ function Zd(e, t, n, r = {}) {
       i = [`motorway`, `trunk`, `primary`, `secondary`].includes(n),
       s = [`pedestrian`, `footway`, `path`, `steps`, `track`, `cycleway`].includes(n);
     if (s && !r.drawPaths) continue;
-    a.strokeStyle = i ? `#f0c060` : s ? `#c8c2b8` : `#e8e4dc`, a.lineWidth = Math.max(1, t[1] * o * (r.roadScale || 1)), a.beginPath();
+    a.strokeStyle = r.surface ? (s ? '#aaa69a' : '#484b50') : (i ? '#f0c060' : s ? '#c8c2b8' : '#e8e4dc');
+    a.lineWidth = Math.max(r.surface ? 0.25 : 1, t[1] * o * (r.roadScale || 1)), a.beginPath();
     let u = t[4];
     for (let e = 0; e < u.length; e += 2) {
       let t = c(u[e]),
@@ -1945,8 +1952,10 @@ var Qd = 1024,
       let s = this.group = new Group(),
         c = new PlaneGeometry(9e4, 9e4, 1, 1);
       c.rotateX(-Math.PI / 2);
-      let u = new Mesh(c, Pd(o(Zd(e.overview || e, i, Math.min(a,2048), {drawRoads:true})), i));
-      u.position.y = -0.6, u.renderOrder = 0, s.add(u);
+      let u = new Mesh(c, Pd(o(Zd(e.overview || e, i, Math.min(a,2048), {drawRoads:true, surface:true})), i));
+      // The city-wide map is a backdrop. Its huge plane must never occlude streets or traffic.
+      u.position.y = -0.6, u.renderOrder = -9, u.material.depthWrite = false, s.add(u);
+      this.loaded = new Set([e.regions.start]);
       let d = cd(),
         f = 1520,
         p = {
@@ -1964,10 +1973,29 @@ var Qd = 1024,
         h.setXYZ(e, t, $(t, n) + 0.03, n);
       }
       m.computeVertexNormals(), m.computeBoundingSphere();
-      let g = new Mesh(m, Pd(o(Zd(e, p, 2048)), p));
-      g.renderOrder = 0, s.add(g), this.tiles = new Map(), this.tileGeo = new PlaneGeometry(Qd, Qd, 1, 1), this.tileGeo.rotateX(-Math.PI / 2), r.add(s);
+      let g = new Mesh(m, Pd(o(Zd(e, p, 2048, {drawRoads:true, surface:true})), p));
+      this.hill = g; this.hillRect = p;
+      g.renderOrder = -6, s.add(g), this.tiles = new Map(), this.tileGeo = new PlaneGeometry(Qd, Qd, 1, 1), this.tileGeo.rotateX(-Math.PI / 2), r.add(s);
+    }
+    hasDetail(i, j, width = Qd) {
+      const {size, originX, originZ, tiles} = this.city.regions;
+      const x = i * width - originX, z = j * width - originZ;
+      for (let a = Math.floor(x / size); a < Math.ceil((x + width) / size); a++) {
+        for (let b = Math.floor(z / size); b < Math.ceil((z + width) / size); b++) {
+          const key = a + ',' + b;
+          if (tiles[key] && !this.loaded.has(key)) return false;
+        }
+      }
+      return true;
     }
     update(e) {
+      if (this.hillDirty) {
+        const map = this.hill.material.uniforms.uMap;
+        const old = map.value;
+        map.value = this.mk(Zd(this.city, this.hillRect, 2048, {drawRoads:true, surface:true}));
+        old.dispose(); this.hillDirty = false;
+        return 1;
+      }
       let t = Math.min(3600, 1700 + Math.max(0, e.y) * 1.2),
         n = Math.floor(e.x / Qd),
         r = Math.floor(e.z / Qd),
@@ -1976,9 +2004,10 @@ var Qd = 1024,
         o = 1 / 0;
       for (let s = n - i; s <= n + i; s++) for (let n = r - i; n <= r + i; n++) {
         let r = s * 100003 + n;
-        if (this.tiles.has(r)) continue;
+        const cached = this.tiles.get(r);
+        if (cached && !cached.dirty) continue;
         let i = Math.hypot((s + 0.5) * Qd - e.x, (n + 0.5) * Qd - e.z);
-        i < t + Qd * 0.5 && i < o && (o = i, a = [s, n, r]);
+        if (i < t + Qd * 0.5 && i < o && this.hasDetail(s, n)) { o = i; a = [s, n, r]; }
       }
       let s = 0;
       if (a) {
@@ -1996,11 +2025,19 @@ var Qd = 1024,
             mesh: null
           };
         if (!(r.x1 < i.x0 - 400 || r.x0 > i.x1 + 400 || r.z1 < i.z0 - 400 || r.z0 > i.z1 + 400)) {
-          let n = this.mk(Zd(this.city, r, 1024, {
-              hill: !1
-            })),
-            i = new Mesh(this.tileGeo, Pd(n, r));
-          i.position.set((e + 0.5) * Qd, 0, (t + 0.5) * Qd), i.renderOrder = 0, this.group.add(i), o.mesh = i, o.tex = n;
+          const texture = this.mk(Zd(this.city, r, 1024, {hill:false, drawRoads:true, surface:true}));
+          const old = this.tiles.get(n);
+          if (old?.mesh) {
+            old.mesh.material.uniforms.uMap.value = texture;
+            old.tex.dispose();
+            o.mesh = old.mesh;
+          } else {
+            o.mesh = new Mesh(this.tileGeo, Pd(texture, r));
+            o.mesh.position.set((e + 0.5) * Qd, 0, (t + 0.5) * Qd);
+            o.mesh.renderOrder = -8;
+            this.group.add(o.mesh);
+          }
+          o.tex = texture;
         }
         this.tiles.set(n, o), s = 1;
       }
@@ -2577,7 +2614,8 @@ function Dp(e) {
 
 var Op = (e, t) => e * 100003 + t,
   kp = class {
-    constructor(e, t, n, r) {
+    constructor(e, t, n, r, hasDetail) {
+      this.hasDetail = hasDetail;
       this.city = e, this.grid = t, this.scene = n, this.onChange = r || (() => {}), this.kit = Sp(), this.kit.onReady = () => {
         this.dirty = !0;
       }, this.kit.onNear = e => {
@@ -2833,8 +2871,7 @@ var Op = (e, t) => e * 100003 + t,
     update(e) {
       if (this.dirty) {
         this.dirty = !1;
-        for (let e of this.tiles.values()) e.tile && (this.scene.remove(e.tile.group), e.tile.dispose(), this.count -= e.tile.count);
-        this.tiles.clear();
+        for (const tile of this.tiles.values()) tile.dirty = true;
       }
       let t = Math.max(0, e.y),
         n = Math.min(2500, 1500 + t * 1.1),
@@ -2847,15 +2884,16 @@ var Op = (e, t) => e * 100003 + t,
         if (i > n) continue;
         let a = Op(s, r),
           c = this.tiles.get(a);
-        if (c) {
+        if (c && !c.dirty) {
           let e = i < Tp && t < 700 ? 0 : i < Ep ? 1 : 2;
           c.lod !== e && c.tile && (c.tile.setLod(e), c.lod = e);
-        } else o.push([i, s, r, a]);
+        } else if (this.hasDetail(s, r, wp)) o.push([i, s, r, a]);
       }
       if (o.length) {
         o.sort((e, t) => e[0] - t[0]);
         let e = 0;
         for (let [n, r, i, a] of o) {
+          const old = this.tiles.get(a)?.tile;
           let o = this.points(r, i),
             s = {
               i: r,
@@ -2863,7 +2901,16 @@ var Op = (e, t) => e * 100003 + t,
               tile: null,
               lod: -1
             };
-          if (o.length && (s.tile = Cp(this.kit, o, a), s.lod = n < Tp && t < 700 ? 0 : n < Ep ? 1 : 2, s.tile.setLod(s.lod), this.scene.add(s.tile.group), this.count += o.length), this.tiles.set(a, s), ++e >= (this.fast ? 400 : 2)) break;
+          if (o.length) {
+            s.tile = Cp(this.kit, o, a);
+            s.lod = n < Tp && t < 700 ? 0 : n < Ep ? 1 : 2;
+            s.tile.setLod(s.lod);
+            this.scene.add(s.tile.group);
+            this.count += o.length;
+          }
+          if (old) { this.scene.remove(old.group); old.dispose(); this.count -= old.count; }
+          this.tiles.set(a, s);
+          if (++e >= (this.fast ? 400 : 2)) break;
         }
         this.onChange();
       }
@@ -11007,7 +11054,7 @@ var R_ = e => document.getElementById(e),
   },
   B_ = () => new Promise(e => requestAnimationFrame(() => e()));
 
-import {cityDownload, streamCity} from './city-data.js?v=20261203';
+import {cityDownload, streamCity} from './city-data.js?v=20261203-streets';
 
 const flightPainted = new Promise(resolve => window.addEventListener('fuyao-ready', () => requestAnimationFrame(() => requestAnimationFrame(resolve)), {once:true}));
 
@@ -11126,7 +11173,7 @@ async function V_() {
     T = I_(r),
     E = L_(r);
   t.add(C, w, T, E), z_(0.65, `种树…`), await B_();
-  let D = new kp(r, b, t, () => a.markDirty());
+  let D = new kp(r, b, t, () => a.markDirty(), (i,j,width) => c.hasDetail(i,j,width));
   z_(0.75, `建造平安金融中心、市民中心…`), await B_();
   let O = r.pingan,
     k = $(O.x, O.z),
@@ -11483,6 +11530,12 @@ async function V_() {
     D.addDistrict(data,roadOffset);
     S.addRoads(data);
     for (const colliders of [blocks.colliders,towers.colliders]) { re.addColliders(colliders); b.addColliders(colliders); }
+    // A newly arrived footprint may enclose a rider who already crossed on the overview.
+    let obstacle;
+    while ((obstacle = nm(re,L.pos.x,L.pos.z,L.pos.y-1,L.pos.y+.5,0))) {
+      L.pos.y = obstacle.top+1.2;
+      L.vel.y = Math.max(0,L.vel.y);
+    }
     c_(blocks.group); c_(towersFar.group); c_(roof);
     towers.attach(t,towersFar,()=>a.markDirty());
     t.add(blocks.group, roof, village, signs.group, streets, crossings, lamps);
@@ -11491,35 +11544,28 @@ async function V_() {
     crossings.userData.updateDetail?.(n.position);
     resident.push({towers,blocks:blocks.group,roof,streets,crossings,lamps,towersFar:towersFar.group});
     if (signs.list.length) { xe.push(...signs.list.map(place=>({...place,pri:6}))); we.index=t_(xe); }
-    // Replace cached ground/tree/minimap detail made while this district was still in transit.
-    const within=(i,j,width)=> (i+1)*width >= area.x-600 && i*width<=area.x+r.regions.size+600 && (j+1)*width>=area.z-600 && j*width<=area.z+r.regions.size+600;
-    for (const [key,tile] of c.tiles) if(within(tile.i,tile.j,Qd)){
-      if(tile.mesh){c.group.remove(tile.mesh);tile.tex.dispose();tile.mesh.material.dispose();}
-      c.tiles.delete(key);
-    }
-    for(const [key,tile] of D.tiles) if(within(tile.i,tile.j,wp)){
-      if(tile.tile){D.scene.remove(tile.tile.group);tile.tile.dispose();D.count-=tile.tile.count;}
-      D.tiles.delete(key);
-    }
+    // Roads and water can extend far outside their packet. Refresh only overlapping tiles,
+    // retaining the old surface and trees until each replacement is ready to render.
+    c.loaded.add(area.key);
+    const hill = c.hillRect;
+    forEachCityLine(data, line => {
+      const [x0, x1, z0, z1] = Yd(line);
+      if (x0 <= hill.x1 + 30 && x1 >= hill.x0 - 30 && z0 <= hill.z1 + 30 && z1 >= hill.z0 - 30) c.hillDirty = true;
+      markTiles(c.tiles, Qd, x0, x1, z0, z1);
+      markTiles(D.tiles, wp, x0, x1, z0, z1);
+    });
     Oe.clear(); a.markDirty();
   }
-  const streaming = streamCity(r.regions,()=>L.pos,installDistrict);
-  window.__futian.regions = streaming;
-  const move = L.moveFly.bind(L);
-  let waitingFor;
-  L.moveFly = function(delta) {
-    const x = L.pos.x+delta.x, z = L.pos.z+delta.z;
-    const hint = R_('clickhint');
-    if(!streaming.passable(x,z)){
-      streaming.prioritise(x,z); waitingFor={x,z};
-      if (hint.textContent !== '前方街区正在载入…') hint.textContent='前方街区正在载入…';
-      hint.style.display='block';
-      delta.x=delta.z=0; L.vel.x=L.vel.z=0;
-    } else if(waitingFor && (streaming.passable(waitingFor.x,waitingFor.z) || Math.abs(delta.x)+Math.abs(delta.z)>0.05)){
-      hint.style.display='none'; waitingFor=undefined;
+  function markTiles(cache, width, x0, x1, z0, z1) {
+    for (let i = Math.floor((x0-30)/width); i <= Math.floor((x1+30)/width); i++) {
+      for (let j = Math.floor((z0-30)/width); j <= Math.floor((z1+30)/width); j++) {
+        const tile = cache.get(Op(i,j));
+        if (tile) tile.dirty = true;
+      }
     }
-    move(delta);
-  };
+  }
+  const streaming = streamCity(r.regions,()=>L.pos,installDistrict,()=>L.vel);
+  window.__futian.regions = streaming;
   const firstTarget = xe.find(place => place.name === '平安金融中心' && place.pri === 8);
   if (firstTarget) we.choose(firstTarget);
   window.fuyaoFlight = {
@@ -11568,7 +11614,8 @@ async function V_() {
       let e = ze - L.pos.z / (Re * Math.PI / 180),
         t = Be + L.pos.x / (Re * Math.PI / 180 * Math.cos(ze * Math.PI / 180)),
         n = L.pos.y - $(L.pos.x, L.pos.z);
-      R_(`coord`).textContent = `${e.toFixed(5)}°N ${t.toFixed(5)}°E · 高 ${n.toFixed(0)}m`;
+      const detail = streaming.status(L.pos.x,L.pos.z);
+      R_(`coord`).textContent = `${e.toFixed(5)}°N ${t.toFixed(5)}°E · 高 ${n.toFixed(0)}m${detail ? ' · '+detail : ''}`;
     }
     Ie > 0.5 && (R_(`fps`).textContent = `${(Fe / Ie).toFixed(0)} FPS`, Fe = 0, Ie = 0), requestAnimationFrame(He);
   }

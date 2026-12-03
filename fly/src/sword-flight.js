@@ -158,6 +158,7 @@ export class SwordFlight {
 
     this.eye.copy(this.pos);
     this.eye.y += this.firstPerson ? 1.59 : 1.05;
+    let near = .15;
     if (this.firstPerson) {
       view.position.copy(this.eye).addScaledVector(this.forward,.14);
       view.rotation.set(this.pitch,this.yaw,0,'YXZ');
@@ -174,13 +175,17 @@ export class SwordFlight {
         if (this.cameraBlocked(target)) { fraction=(i-1)/6;break; }
       }
       view.position.copy(this.eye).addScaledVector(this.offset,fraction);
+      // Use the available chase-camera clearance to preserve road depth precision at altitude.
+      near = Math.max(.15, Math.min(1.5, .2 * fraction * boom));
       target.copy(this.eye).addScaledVector(this.forward,11);
       target.y += portrait ? -1.2 : .42;
       view.lookAt(target);
     }
     const fov = state.bursting ? 76 : sprint && this.vel.length()>80 ? 70 : 61;
     const eased = view.fov + (fov-view.fov)*(1-Math.exp(-dt*5));
-    if(Math.abs(eased-view.fov)>.012){view.fov=eased;view.updateProjectionMatrix();}
+    if(Math.abs(eased-view.fov)>.012 || view.near!==near){
+      view.near=near;view.fov=eased;view.updateProjectionMatrix();
+    }
     if(state.cooldown!==this.lastCooldown || state.bursting!==this.lastBurst) {
       this.lastCooldown=state.cooldown;
       this.lastBurst=state.bursting;
